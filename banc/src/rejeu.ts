@@ -14,20 +14,12 @@ import { juger, type HeurePluie } from './juge.ts';
 import type { TableKc } from './kc.ts';
 import type { JourMeteo } from './meteo.ts';
 import { rejouerOtf, type MaterielOtf, type ModuleOtf } from './cote-otf.ts';
-import type { LignePlan } from './plan-tlaloc.ts';
+import { verifierPassages, type LignePlan, type PassagePlan } from './plan-tlaloc.ts';
 import type { TableSol } from './sol.ts';
 
 const FUSEAU = 'Europe/Paris';
 const JUGES: readonly { cle: Juge; jeu: JeuDeReglages }[] = [{ cle: 'juge_otf', jeu: JEU_OTF }, { cle: 'juge_tlaloc', jeu: JEU_TLALOC }];
 export type Juge = 'juge_otf' | 'juge_tlaloc';
-
-/**
- * Heures des arrosages du plan de Tlaloc, qui ne donne qu'un total par jour :
- * l'arrosage du jour à `arrosage` (heure de Paris, « HH:MM »), les bassinages à
- * `bassinage.heure`, chacun d'une durée de `bassinage.duree_s`. À confirmer
- * par Nicolas (§ 10) ; seul le juge horaire en dépend.
- */
-export type HeuresPlanTlaloc = { arrosage: string; bassinage: { heure: string; duree_s: number } };
 
 /** L'instant UTC d'une heure de Paris un jour donné. */
 export function instantParis(date: string, heure: string): string {
@@ -45,29 +37,24 @@ export function instantParis(date: string, heure: string): string {
   return new Date(t).toISOString();
 }
 
-/** Les arrosages du plan de Tlaloc pour une parcelle (ce qui arrive au sol), et ses apports pour les indicateurs (toute l'eau sortie du tuyau). */
-export function arrosagesTlaloc(lignes: readonly LignePlan[], parcelle: string, heures: HeuresPlanTlaloc): { arrosages: ArrosageDuJour[]; apports: ApportPlan[] } {
+/**
+ * Les arrosages du plan de Tlaloc pour une parcelle, passage par passage, à leurs heures (contrat, § 10) : ce qui arrive
+ * au sol pour le juge, et les apports pour les indicateurs (toute l'eau sortie du tuyau).
+ *
+ * Au sol, chaque passage entre pour sa part `mm_sol`, pour les deux juges (Nicolas, 28/11). Il entre comme un arrosage,
+ * même un bassinage : `mm_sol` est déjà la part que Tlaloc compte, et la règle du bassinage court du jeu Tlaloc
+ * (MC-34 : 25 % des mm pour 10 minutes ou moins) la réduirait une seconde fois. Cette règle, appliquée aux mm entiers et
+ * aux vraies durées, redonne d'ailleurs `mm_sol` (vérifié par un test sur les 3 années). « Eau apportée » garde `mm`.
+ */
+export function arrosagesTlaloc(passages: readonly PassagePlan[], parcelle: string): { arrosages: ArrosageDuJour[]; apports: ApportPlan[] } {
   const arrosages: ArrosageDuJour[] = [];
   const apports: ApportPlan[] = [];
-  for (const l of lignes) {
-    if (l.parcelle !== parcelle) continue;
-    const eau = auCentieme(l.mm - l.mm_bassinage);
-    if (eau > 0) {
-      const debut = instantParis(l.date, heures.arrosage);
-      arrosages.push({ debut, fin: null, mm: eau, type: 'arrosage', nature: 'banc-tlaloc' });
-      apports.push({ date: l.date, mm: eau, bassinage: false });
+  for (const p of passages) {
+    if (p.parcelle !== parcelle) continue;
+    if (p.mm_sol > 0) {
+      arrosages.push({ debut: instantParis(p.date, p.debut), fin: instantParis(p.date, p.fin), mm: p.mm_sol, type: 'arrosage', nature: `banc-tlaloc-${p.origine}` });
     }
-    if (l.mm_bassinage > 0) {
-      // Au sol : la part que Tlaloc compte (`mm_sol`, moins l'eau d'arrosage qui y va tout entière) ; « eau apportée » garde `mm_bassinage`
-      // en entier, c'est de l'eau sortie du tuyau (Nicolas, 28/11).
-      const auSol = auCentieme(Math.max(0, l.mm_sol - eau));
-      if (auSol > 0) {
-        const debut = instantParis(l.date, heures.bassinage.heure);
-        const fin = new Date(Date.parse(debut) + heures.bassinage.duree_s * 1000).toISOString();
-        arrosages.push({ debut, fin, mm: auSol, type: 'bassinage', nature: 'banc-tlaloc' });
-      }
-      apports.push({ date: l.date, mm: l.mm_bassinage, bassinage: true });
-    }
+    if (p.mm > 0) apports.push({ date: p.date, mm: p.mm, bassinage: p.origine === 'bassinage' });
   }
   return { arrosages, apports };
 }
@@ -81,12 +68,13 @@ export type EntreeRejeu = {
   annee: number;
   parcelles: readonly ParcelleBanc[];
   planTlaloc: readonly LignePlan[];
+  /** Les arrosages un par un du même plan, à leurs heures ; ils doivent redonner `planTlaloc` jour par jour. */
+  passagesTlaloc: readonly PassagePlan[];
   meteo: readonly JourMeteo[];
   heures: ReadonlyMap<string, readonly HeurePluie[] | null>;
   tableKc: TableKc;
   tableSol: TableSol;
   materiels: ReadonlyMap<string, MaterielOtf>;
-  heuresTlaloc: HeuresPlanTlaloc;
   module: ModuleOtf;
   /** Parcelles dont le sol du juge est publié jour par jour (RU, RAW, manque, eau) dans le JSON du rapport. */
   detail?: readonly string[];
@@ -150,6 +138,7 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
     if (!e.materiels.has(p.id)) throw new Error(`${p.id} : matériel d'OTF inconnu`);
     if (!avecPlan.has(p.id)) throw new Error(`${p.id} : absente du plan de Tlaloc`);
   }
+  verifierPassages(e.passagesTlaloc, e.planTlaloc);
 
   // Côté OTF : toute la ferme planifiée ensemble, semaine après semaine, jusqu'à la semaine du 31 décembre.
   // L'objectif proposé d'OTF compte 0 un jour sans culture (D-045, `bedWaterDay` « no-crop ») : le sol nu n'est pas arrosé.
@@ -165,7 +154,7 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
   const detailParcelles: NonNullable<RapportAnnee['detail']> = {};
   const parcelles: ParcelleRejouee[] = e.parcelles.map((p) => {
     const o = otf.get(p.id)!;
-    const t = arrosagesTlaloc(e.planTlaloc, p.id, e.heuresTlaloc);
+    const t = arrosagesTlaloc(e.passagesTlaloc, p.id);
     const cotes = {
       otf: { arrosages: o.arrosages, apports: o.arrosages.map((a) => ({ date: jourParis(a.debut), mm: a.mm!, bassinage: false })) },
       tlaloc: t,
@@ -216,7 +205,7 @@ export function rapportAnnee(r: RapportAnnee): string {
       ['Jours en stress (Dr > RAW)', 'jours_stress'], ['Jours à réserve vide (Dr ≥ RU)', 'jours_reserve_vide'],
     ];
     for (const [nom, k] of jours) l.push(`| ${nom} | ${nombre(o.jours[k].moyenne)} (${o.jours[k].parcelles}) | ${nombre(t.jours[k].moyenne)} (${t.jours[k].parcelles}) |`);
-    l.push(`| Nombre d'arrosages | ${o.nombre_arrosages} | ${t.nombre_arrosages} |`);
+    l.push(`| Nombre d'arrosages (passages d'une vanne), dont bassinages | ${o.nombre_arrosages} (${o.nombre_bassinages}) | ${t.nombre_arrosages} (${t.nombre_bassinages}) |`);
     const ecart = Math.abs(o.mm.eau_apportee_mm - t.mm.eau_apportee_mm);
     const base = (o.mm.eau_apportee_mm + t.mm.eau_apportee_mm) / 2;
     l.push('', ecart <= TOLERANCE_EAU * base
@@ -232,6 +221,6 @@ export function rapportAnnee(r: RapportAnnee): string {
     const t = p.tlaloc.juge_otf;
     l.push(`| ${p.id}${p.sans_debit ? ' (hors comparaison)' : ''} | ${nombre(p.surface_m2)} | ${p.serre ? 'oui' : 'non'} | ${nombre(o.eau_apportee_mm)} | ${nombre(t.eau_apportee_mm)} | ${nombre(o.eau_perdue_mm)} | ${nombre(t.eau_perdue_mm)} | ${o.jours_stress} | ${t.jours_stress} | ${nombre(p.otf.eau_non_placee_mm ?? 0)} |`);
   }
-  l.push('', 'Les bassinages de Tlaloc entrent au sol pour la part que son plan compte (`mm_sol`) ; « eau apportée » les garde en entier.', '', 'Côté OTF, l\'objectif du lundi est l\'ETM de la semaine plus le rattrapage du manque du lundi au-delà de 0,5 × RAW (§ 7 ter, décidé par François le 28/11) : le manque est lu au soir de la veille par le juge Tlaloc sur les arrosages d\'OTF déjà faits. Les jours de stress qui restent viennent de cette règle hebdomadaire (un seul calcul le lundi) et de l\'eau non placée, pas du module lui-même.', '', 'Sous abri, le juge démarre le 1er janvier à Dr = ½ × RAW de chaque juge (comme Tlaloc, qui part d\'une serre au seuil d\'arrosage) ; en plein champ, il démarre le 15 octobre d\'avant.', '', 'Eau perdue de Tlaloc sous serre l\'été : ses plans apportent jusqu\'à 17-18 mm certains jours (un fond, puis deux compléments) alors que le manque de la veille n\'est que de 1 à 8 mm : c\'est une conduite du plan, pas un écart de calcul.', '', 'Jours sans culture et jours à état inconnu : hors des comptes de jours, publiés dans le JSON. Stabilité : 0 côté OTF en passe 1 par construction (§ 7 ter) ; côté Tlaloc, elle demande l\'historique de ses plans (passe 2).', '', 'p du juge : ceux d\'OTF (FAO-56). Deux écarts avec Tlaloc, tranchés par François le 24/11 : mâche 0,20 (Tlaloc 0,30), melon 0,40 (Tlaloc 0,45).', '');
+  l.push('', 'Les arrosages de Tlaloc sont lus un par un, à leurs heures (`plan-tlaloc-<année>-arrosages.csv`) : le juge horaire (Tlaloc) les place à l\'heure de leur début, le juge journalier (OTF) les compte dans leur jour. Chacun entre au sol pour la part que le plan de Tlaloc compte (`mm_sol`, un bassinage court pour un quart) ; « eau apportée » les garde en entier.', '', 'Côté OTF, l\'objectif du lundi est l\'ETM de la semaine plus le rattrapage du manque du lundi au-delà de 0,5 × RAW (§ 7 ter, décidé par François le 28/11) : le manque est lu au soir de la veille par le juge Tlaloc sur les arrosages d\'OTF déjà faits. Les jours de stress qui restent viennent de cette règle hebdomadaire (un seul calcul le lundi) et de l\'eau non placée, pas du module lui-même.', '', 'Sous abri, le juge démarre le 1er janvier à Dr = ½ × RAW de chaque juge (comme Tlaloc, qui part d\'une serre au seuil d\'arrosage) ; en plein champ, il démarre le 15 octobre d\'avant.', '', 'Eau perdue de Tlaloc sous serre l\'été : ses plans apportent jusqu\'à 17-18 mm certains jours (un fond, puis deux compléments) alors que le manque de la veille n\'est que de 1 à 8 mm : c\'est une conduite du plan, pas un écart de calcul.', '', 'Jours sans culture et jours à état inconnu : hors des comptes de jours, publiés dans le JSON. Stabilité : 0 côté OTF en passe 1 par construction (§ 7 ter) ; côté Tlaloc, elle demande l\'historique de ses plans (passe 2).', '', 'p du juge : ceux d\'OTF (FAO-56). Deux écarts avec Tlaloc, tranchés par François le 24/11 : mâche 0,20 (Tlaloc 0,30), melon 0,40 (Tlaloc 0,45).', '');
   return l.join('\n');
 }

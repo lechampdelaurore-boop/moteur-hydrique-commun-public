@@ -6,6 +6,7 @@
  *   banc/meteo/<année>/                             la météo rangée (journalière et horaire)
  *   banc/demo/<année>/export-demo-<année>.json      l'export de la démo de Tlaloc (Nicolas)
  *   banc/demo/<année>/plan-tlaloc-<année>.csv       le plan rejoué par Tlaloc (Nicolas)
+ *   banc/demo/<année>/plan-tlaloc-<année>-arrosages.csv   le même, arrosage par arrosage, à leurs heures (Nicolas)
  *   banc/demo/materiel-otf.json                     { "<parcelle>": { "kind": "drip" | "sprinkler", "debit_mm_h": n } }
  *   banc/donnees/kc-stades-tlaloc.json, banc/donnees/sol-tlaloc.json
  * et la logique du module OTF dans un clone de son dépôt public (MODULE_OTF,
@@ -22,12 +23,9 @@ import { lireExportDemo } from '../src/export-demo.ts';
 import { pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
-import { lirePlanTlaloc } from '../src/plan-tlaloc.ts';
-import { rapportAnnee, rejouerAnnee, type HeuresPlanTlaloc } from '../src/rejeu.ts';
+import { lireArrosagesTlaloc, lirePlanTlaloc } from '../src/plan-tlaloc.ts';
+import { rapportAnnee, rejouerAnnee } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
-
-/** En attendant les heures du plan de Tlaloc (contrat, § 10). */
-const HEURES_TLALOC: HeuresPlanTlaloc = { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } };
 
 const BANC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lire = (chemin: string) => readFileSync(path.join(BANC, chemin), 'utf8');
@@ -47,10 +45,11 @@ mkdirSync(path.join(BANC, 'rapport'), { recursive: true });
 for (const annee of annees) {
   const { parcelles } = lireExportDemo(JSON.parse(lire(`demo/${annee}/export-demo-${annee}.json`)), tableKc);
   const rapport = rejouerAnnee({
-    annee, parcelles, tableKc, tableSol, materiels, module, heuresTlaloc: HEURES_TLALOC,
+    annee, parcelles, tableKc, tableSol, materiels, module,
     // Le sol du juge jour par jour pour une serre de 2019 (demande de Nicolas, 28/11).
     detail: annee === 2019 ? ['pa1'] : undefined,
     planTlaloc: lirePlanTlaloc(lire(`demo/${annee}/plan-tlaloc-${annee}.csv`)),
+    passagesTlaloc: lireArrosagesTlaloc(lire(`demo/${annee}/plan-tlaloc-${annee}-arrosages.csv`)),
     meteo: lireCsv(lire(`meteo/${annee}/meteo-${annee}.csv`)),
     heures: pluieHoraire(JSON.parse(lire(`meteo/${annee}/open-meteo-${annee}.json`))),
   });
