@@ -7,6 +7,7 @@
  *   banc/demo/<année>/export-demo-<année>.json      l'export de la démo de Tlaloc (Nicolas)
  *   banc/demo/<année>/plan-tlaloc-<année>.csv       le plan rejoué par Tlaloc (Nicolas)
  *   banc/demo/<année>/plan-tlaloc-<année>-arrosages.csv   le même, arrosage par arrosage, à leurs heures (Nicolas)
+ *   banc/demo/<année>/plan-tlaloc-<année>.json      son JSON : l'« eau sans créneau » par parcelle (Nicolas)
  *   banc/demo/materiel-otf.json                     { "<parcelle>": { "kind": "drip" | "sprinkler", "debit_mm_h": n } }
  *   banc/donnees/kc-stades-tlaloc.json, banc/donnees/sol-tlaloc.json
  * et la logique du module OTF dans un clone de son dépôt public (MODULE_OTF,
@@ -23,7 +24,7 @@ import { lireExportDemo } from '../src/export-demo.ts';
 import { pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
-import { lireArrosagesTlaloc, lirePlanTlaloc } from '../src/plan-tlaloc.ts';
+import { lireArrosagesTlaloc, lirePlanTlaloc, lireSansCreneau } from '../src/plan-tlaloc.ts';
 import { rapportAnnee, rejouerAnnee } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
@@ -50,6 +51,7 @@ for (const annee of annees) {
     detail: annee === 2019 ? ['pa1'] : undefined,
     planTlaloc: lirePlanTlaloc(lire(`demo/${annee}/plan-tlaloc-${annee}.csv`)),
     passagesTlaloc: lireArrosagesTlaloc(lire(`demo/${annee}/plan-tlaloc-${annee}-arrosages.csv`)),
+    sansCreneauTlaloc: lireSansCreneau(JSON.parse(lire(`demo/${annee}/plan-tlaloc-${annee}.json`)), annee),
     meteo: lireCsv(lire(`meteo/${annee}/meteo-${annee}.csv`)),
     heures: pluieHoraire(JSON.parse(lire(`meteo/${annee}/open-meteo-${annee}.json`))),
   });

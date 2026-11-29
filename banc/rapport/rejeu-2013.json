@@ -83,7 +83,7 @@
           "nombre_arrosages": 2150,
           "nombre_bassinages": 1825
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -167,7 +167,7 @@
           "nombre_arrosages": 2153,
           "nombre_bassinages": 1825
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -251,7 +251,7 @@
           "nombre_arrosages": 2143,
           "nombre_bassinages": 1825
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -335,7 +335,7 @@
           "nombre_arrosages": 408,
           "nombre_bassinages": 179
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -419,7 +419,7 @@
           "nombre_arrosages": 2146,
           "nombre_bassinages": 1825
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -503,7 +503,7 @@
           "nombre_arrosages": 545,
           "nombre_bassinages": 156
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -587,7 +587,7 @@
           "nombre_arrosages": 0,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -671,7 +671,7 @@
           "nombre_arrosages": 221,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -755,7 +755,7 @@
           "nombre_arrosages": 229,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -839,7 +839,7 @@
           "nombre_arrosages": 202,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -923,7 +923,7 @@
           "nombre_arrosages": 181,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -1007,7 +1007,7 @@
           "nombre_arrosages": 210,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -1091,7 +1091,7 @@
           "nombre_arrosages": 169,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -1175,7 +1175,7 @@
           "nombre_arrosages": 241,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -1259,7 +1259,7 @@
           "nombre_arrosages": 172,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     },
     {
@@ -1343,7 +1343,7 @@
           "nombre_arrosages": 240,
           "nombre_bassinages": 0
         },
-        "eau_non_placee_mm": null
+        "eau_non_placee_mm": 0
       }
     }
   ],
@@ -1475,5 +1475,9 @@
         "nombre_bassinages": 7635
       }
     }
+  },
+  "eau_non_placee_ferme_mm": {
+    "otf": 12.3,
+    "tlaloc": 0
   }
 }
