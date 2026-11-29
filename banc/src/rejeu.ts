@@ -14,7 +14,7 @@ import { juger, type HeurePluie } from './juge.ts';
 import type { TableKc } from './kc.ts';
 import type { JourMeteo } from './meteo.ts';
 import { rejouerOtf, type MaterielOtf, type ModuleOtf } from './cote-otf.ts';
-import { verifierPassages, type LignePlan, type PassagePlan } from './plan-tlaloc.ts';
+import { verifierPassages, type LignePlan, type PassagePlan, type SansCreneau } from './plan-tlaloc.ts';
 import type { TableSol } from './sol.ts';
 
 const FUSEAU = 'Europe/Paris';
@@ -70,6 +70,8 @@ export type EntreeRejeu = {
   planTlaloc: readonly LignePlan[];
   /** Les arrosages un par un du même plan, à leurs heures ; ils doivent redonner `planTlaloc` jour par jour. */
   passagesTlaloc: readonly PassagePlan[];
+  /** L'« eau sans créneau » du même plan, jour par jour et parcelle par parcelle (`lireSansCreneau`). */
+  sansCreneauTlaloc: readonly SansCreneau[];
   meteo: readonly JourMeteo[];
   heures: ReadonlyMap<string, readonly HeurePluie[] | null>;
   tableKc: TableKc;
@@ -97,7 +99,7 @@ export type JourDetail = {
   decisive: string | null;
 };
 
-export type CoteRejoue = Record<Juge, IndicateursParcelle> & { eau_non_placee_mm: number | null };
+export type CoteRejoue = Record<Juge, IndicateursParcelle> & { eau_non_placee_mm: number };
 export type ParcelleRejouee = { id: string; serre: boolean; surface_m2: number; sans_debit: boolean; otf: CoteRejoue; tlaloc: CoteRejoue };
 export type RapportAnnee = {
   annee: number;
@@ -108,6 +110,8 @@ export type RapportAnnee = {
   /** Pour les parcelles demandées (`detail`) : le sol du juge jour par jour, pour chaque côté et chaque juge. */
   detail?: Record<string, Record<Cote, Record<Juge, JourDetail[]>>>;
   ferme: Record<Cote, Record<Juge, IndicateursFerme>>;
+  /** L'eau non placée de la ferme (sans les parcelles hors comparaison), pondérée par la surface ; elle ne dépend pas du juge. */
+  eau_non_placee_ferme_mm: Record<Cote, number>;
 };
 
 /**
@@ -139,6 +143,8 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
     if (!avecPlan.has(p.id)) throw new Error(`${p.id} : absente du plan de Tlaloc`);
   }
   verifierPassages(e.passagesTlaloc, e.planTlaloc);
+  const ids = new Set(e.parcelles.map((p) => p.id));
+  for (const x of e.sansCreneauTlaloc) if (!ids.has(x.parcelle)) throw new Error(`${x.date} : eau sans créneau pour une parcelle inconnue (${x.parcelle})`);
 
   // Côté OTF : toute la ferme planifiée ensemble, semaine après semaine, jusqu'à la semaine du 31 décembre.
   // L'objectif proposé d'OTF compte 0 un jour sans culture (D-045, `bedWaterDay` « no-crop ») : le sol nu n'est pas arrosé.
@@ -174,13 +180,17 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
       }
       return [cle, indicateurs(jours, cotes[cote].apports, cote)];
     })) as Record<Juge, IndicateursParcelle>;
-    // Eau non placée d'OTF : les semaines dont le lundi est dans l'année. Celle de Tlaloc n'est pas dans son plan (§ 10).
+    // Eau non placée (§ 7 bis) : OTF, les semaines dont le lundi est dans l'année ; Tlaloc, l'« eau sans créneau » des jours de l'année.
     const nonPlace = auCentieme(o.semaines.filter((s) => s.lundi.startsWith(`${e.annee}-`)).reduce((s, x) => s + x.non_place_mm, 0));
-    return { id: p.id, serre: p.serre, surface_m2: p.surface_m2, sans_debit: p.sans_debit, otf: { ...juge('otf'), eau_non_placee_mm: nonPlace }, tlaloc: { ...juge('tlaloc'), eau_non_placee_mm: null } };
+    const sansCreneau = auCentieme(e.sansCreneauTlaloc.filter((x) => x.parcelle === p.id && x.date.startsWith(`${e.annee}-`)).reduce((s, x) => s + x.mm, 0));
+    return { id: p.id, serre: p.serre, surface_m2: p.surface_m2, sans_debit: p.sans_debit, otf: { ...juge('otf'), eau_non_placee_mm: nonPlace }, tlaloc: { ...juge('tlaloc'), eau_non_placee_mm: sansCreneau } };
   });
 
+  const comparees = parcelles.filter((p) => !p.sans_debit);
+  const surface = comparees.reduce((s, p) => s + p.surface_m2, 0);
+  const nonPlaceeFerme = (cote: Cote) => auCentieme(comparees.reduce((s, p) => s + p[cote].eau_non_placee_mm * p.surface_m2, 0) / surface);
   const ferme = (cote: Cote) => Object.fromEntries(JUGES.map(({ cle }) => [cle, indicateursFerme(parcelles.filter((p) => !p.sans_debit).map((p) => ({ surface_m2: p.surface_m2, ind: p[cote][cle] })))])) as Record<Juge, IndicateursFerme>;
-  return { annee: e.annee, module_otf_commit: e.module.commit, parcelles, hors_comparaison: parcelles.filter((p) => p.sans_debit).map((p) => p.id), ...(e.detail ? { detail: detailParcelles } : {}), ferme: { otf: ferme('otf'), tlaloc: ferme('tlaloc') } };
+  return { annee: e.annee, module_otf_commit: e.module.commit, parcelles, hors_comparaison: parcelles.filter((p) => p.sans_debit).map((p) => p.id), ...(e.detail ? { detail: detailParcelles } : {}), ferme: { otf: ferme('otf'), tlaloc: ferme('tlaloc') }, eau_non_placee_ferme_mm: { otf: nonPlaceeFerme('otf'), tlaloc: nonPlaceeFerme('tlaloc') } };
 }
 
 /** Tolérance du § 7 : 1 % de l'eau totale de la saison (moyenne des deux côtés). */
@@ -200,6 +210,7 @@ export function rapportAnnee(r: RapportAnnee): string {
       ['Écart au besoin, somme (mm)', 'ecart_besoin_somme_mm'], ['Écart au besoin, valeurs absolues (mm)', 'ecart_besoin_absolu_mm'],
     ];
     for (const [nom, k] of mm) l.push(`| ${nom} | ${nombre(o.mm[k])} | ${nombre(t.mm[k])} |`);
+    l.push(`| Eau non placée (mm, la même pour les deux juges) | ${nombre(r.eau_non_placee_ferme_mm.otf)} | ${nombre(r.eau_non_placee_ferme_mm.tlaloc)} |`);
     const jours: [string, keyof IndicateursFerme['jours']][] = [
       ['Jours sous le seuil propre', 'jours_seuil_propre'], ['Jours sous le seuil commun (Dr > 0,5 × RAW)', 'jours_seuil_commun'],
       ['Jours en stress (Dr > RAW)', 'jours_stress'], ['Jours à réserve vide (Dr ≥ RU)', 'jours_reserve_vide'],
@@ -215,11 +226,11 @@ export function rapportAnnee(r: RapportAnnee): string {
   if (r.hors_comparaison.length > 0) {
     l.push(`Hors des comparaisons de la ferme (sans débit de vanne chez Tlaloc, d'accord avec Nicolas sur la PR n° 19) : ${r.hors_comparaison.join(', ')}. Leur eau est rapportée à part, dans le tableau des parcelles.`, '');
   }
-  l.push('## Parcelles (juge OTF)', '', '| Parcelle | Surface (m²) | Serre | Eau OTF (mm) | Eau Tlaloc (mm) | Perdue OTF | Perdue Tlaloc | Stress OTF (j) | Stress Tlaloc (j) | Non placée OTF |', '|---|---|---|---|---|---|---|---|---|---|');
+  l.push('## Parcelles (juge OTF)', '', '| Parcelle | Surface (m²) | Serre | Eau OTF (mm) | Eau Tlaloc (mm) | Perdue OTF | Perdue Tlaloc | Stress OTF (j) | Stress Tlaloc (j) | Non placée OTF | Non placée Tlaloc |', '|---|---|---|---|---|---|---|---|---|---|---|');
   for (const p of r.parcelles) {
     const o = p.otf.juge_otf;
     const t = p.tlaloc.juge_otf;
-    l.push(`| ${p.id}${p.sans_debit ? ' (hors comparaison)' : ''} | ${nombre(p.surface_m2)} | ${p.serre ? 'oui' : 'non'} | ${nombre(o.eau_apportee_mm)} | ${nombre(t.eau_apportee_mm)} | ${nombre(o.eau_perdue_mm)} | ${nombre(t.eau_perdue_mm)} | ${o.jours_stress} | ${t.jours_stress} | ${nombre(p.otf.eau_non_placee_mm ?? 0)} |`);
+    l.push(`| ${p.id}${p.sans_debit ? ' (hors comparaison)' : ''} | ${nombre(p.surface_m2)} | ${p.serre ? 'oui' : 'non'} | ${nombre(o.eau_apportee_mm)} | ${nombre(t.eau_apportee_mm)} | ${nombre(o.eau_perdue_mm)} | ${nombre(t.eau_perdue_mm)} | ${o.jours_stress} | ${t.jours_stress} | ${nombre(p.otf.eau_non_placee_mm)} | ${nombre(p.tlaloc.eau_non_placee_mm)} |`);
   }
   l.push('', 'Les arrosages de Tlaloc sont lus un par un, à leurs heures (`plan-tlaloc-<année>-arrosages.csv`) : le juge horaire (Tlaloc) les place à l\'heure de leur début, le juge journalier (OTF) les compte dans leur jour. Chacun entre au sol pour la part que le plan de Tlaloc compte (`mm_sol`, un bassinage court pour un quart) ; « eau apportée » les garde en entier.', '', 'Côté OTF, l\'objectif du lundi est l\'ETM de la semaine plus le rattrapage du manque du lundi au-delà de 0,5 × RAW (§ 7 ter, décidé par François le 28/11) : le manque est lu au soir de la veille par le juge Tlaloc sur les arrosages d\'OTF déjà faits. Les jours de stress qui restent viennent de cette règle hebdomadaire (un seul calcul le lundi) et de l\'eau non placée, pas du module lui-même.', '', 'Sous abri, le juge démarre le 1er janvier à Dr = ½ × RAW de chaque juge (comme Tlaloc, qui part d\'une serre au seuil d\'arrosage) ; en plein champ, il démarre le 15 octobre d\'avant.', '', 'Eau perdue de Tlaloc sous serre l\'été : ses plans apportent jusqu\'à 17-18 mm certains jours (un fond, puis deux compléments) alors que le manque de la veille n\'est que de 1 à 8 mm : c\'est une conduite du plan, pas un écart de calcul.', '', 'Jours sans culture et jours à état inconnu : hors des comptes de jours, publiés dans le JSON. Stabilité : 0 côté OTF en passe 1 par construction (§ 7 ter) ; côté Tlaloc, elle demande l\'historique de ses plans (passe 2).', '', 'p du juge : ceux d\'OTF (FAO-56). Deux écarts avec Tlaloc, tranchés par François le 24/11 : mâche 0,20 (Tlaloc 0,30), melon 0,40 (Tlaloc 0,45).', '');
   return l.join('\n');

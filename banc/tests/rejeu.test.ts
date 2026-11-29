@@ -118,7 +118,7 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   const materiels = new Map<string, MaterielOtf>([['pa1', { kind: 'drip', debit_mm_h: 5 }], ['pa2', { kind: 'sprinkler', debit_mm_h: 8 }]]);
   const r = rejouerAnnee({
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    passagesTlaloc: passagesDu(planTlaloc),
+    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [],
     module: await chargerModuleOtf(RACINE),
   });
 
@@ -134,7 +134,7 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   const otfTotal = pa1.otf.juge_otf.eau_apportee_mm + pa1.otf.eau_non_placee_mm!;
   assert.ok(Math.abs(otfTotal - etmCulture) < 25, `${otfTotal} contre ${etmCulture}`);
   assert.ok(pa1.otf.eau_non_placee_mm! > 0 && pa1.otf.eau_non_placee_mm! < 20);
-  assert.equal(pa1.tlaloc.eau_non_placee_mm, null);
+  assert.equal(pa1.tlaloc.eau_non_placee_mm, 0);
   // Les deux juges voient les mêmes jours ; les jours sans culture sont hors des comptes.
   for (const p of r.parcelles) for (const c of [p.otf, p.tlaloc]) {
     assert.equal(c.juge_otf.jours_comptes + c.juge_otf.jours_sans_culture + c.juge_otf.jours_etat_inconnu, 365);
@@ -145,11 +145,11 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.deepEqual(r.hors_comparaison, []);
   // Les passages doivent redonner le plan jour par jour.
   const module = await chargerModuleOtf(RACINE);
-  assert.throws(() => rejouerAnnee({ annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels, module, passagesTlaloc: passagesDu(planTlaloc).slice(1) }), /2019-01-01 pa1 : les passages font mm = 0\.000, le plan 3/);
+  assert.throws(() => rejouerAnnee({ annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels, module, sansCreneauTlaloc: [], passagesTlaloc: passagesDu(planTlaloc).slice(1) }), /2019-01-01 pa1 : les passages font mm = 0\.000, le plan 3/);
   // Rattrapage du lundi (§ 7 ter) : sans culture en place, rien à rattraper ; sous serre sans eau, la tomate a un manque à rattraper.
   const entree = {
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    passagesTlaloc: passagesDu(planTlaloc),
+    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [],
     module: await chargerModuleOtf(RACINE),
   };
   assert.equal(rattrapageDuLundi(entree, 'pa1', '2019-03-04', []), 0);
@@ -163,9 +163,18 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
     annee: 2019, parcelles: parcelles.map((p) => ({ ...p, sans_debit: p.id === 'pa2' })), planTlaloc, meteo, heures, tableKc, tableSol, materiels,
     detail: ['pa1'],
     passagesTlaloc: passagesDu(planTlaloc),
+    sansCreneauTlaloc: [{ date: '2019-06-23', parcelle: 'pa1', mm: 1.5 }, { date: '2019-07-01', parcelle: 'pa1', mm: 0.5 }, { date: '2019-07-01', parcelle: 'pa2', mm: 4 }],
     module: await chargerModuleOtf(RACINE),
   });
   assert.deepEqual(r2.hors_comparaison, ['pa2']);
+  // L'eau sans créneau de Tlaloc : par parcelle, et pour la ferme sans les parcelles hors comparaison (§ 7 bis).
+  assert.equal(r2.parcelles.find((p) => p.id === 'pa1')!.tlaloc.eau_non_placee_mm, 2);
+  assert.equal(r2.parcelles.find((p) => p.id === 'pa2')!.tlaloc.eau_non_placee_mm, 4);
+  assert.equal(r2.eau_non_placee_ferme_mm.tlaloc, 2);
+  assert.equal(r.eau_non_placee_ferme_mm.tlaloc, 0);
+  assert.equal(r.eau_non_placee_ferme_mm.otf, Math.round(r.parcelles.reduce((s, p) => s + p.otf.eau_non_placee_mm * p.surface_m2, 0) / 300 * 100) / 100);
+  assert.match(rapportAnnee(r2), /\| Eau non placée \(mm, la même pour les deux juges\) \| [\d,]+ \| 2 \|/);
+  assert.throws(() => rejouerAnnee({ ...entree, passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [{ date: '2019-07-01', parcelle: 'pa9', mm: 1 }] }), /parcelle inconnue \(pa9\)/);
   // Le sol du juge jour par jour, à la demande : RU, RAW et profondeur des racines pour chaque côté et chaque juge.
   assert.equal(r.detail, undefined);
   assert.deepEqual(Object.keys(r2.detail!), ['pa1']);

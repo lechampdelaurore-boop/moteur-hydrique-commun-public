@@ -13,6 +13,7 @@ Surface : 3 635 m² ; mm pondérés par la surface, jours en moyenne pondéré
 | Eau perdue (mm) | 86,73 | 178,34 |
 | Écart au besoin, somme (mm) | 52,12 | 319,57 |
 | Écart au besoin, valeurs absolues (mm) | 101,46 | 363,74 |
+| Eau non placée (mm, la même pour les deux juges) | 19,41 | 0,15 |
 | Jours sous le seuil propre | 41,08 (15) | 1,73 (6) |
 | Jours sous le seuil commun (Dr > 0,5 × RAW) | 115,86 (15) | 6,8 (14) |
 | Jours en stress (Dr > RAW) | 41 (15) | 0 (0) |
@@ -32,6 +33,7 @@ Surface : 3 635 m² ; mm pondérés par la surface, jours en moyenne pondéré
 | Eau perdue (mm) | 72,38 | 159,24 |
 | Écart au besoin, somme (mm) | 14,98 | 282,43 |
 | Écart au besoin, valeurs absolues (mm) | 91,76 | 338,97 |
+| Eau non placée (mm, la même pour les deux juges) | 19,41 | 0,15 |
 | Jours sous le seuil propre | 63,13 (15) | 8,14 (13) |
 | Jours sous le seuil commun (Dr > 0,5 × RAW) | 98,56 (15) | 8,14 (13) |
 | Jours en stress (Dr > RAW) | 41,91 (15) | 0,08 (1) |
@@ -44,24 +46,24 @@ Hors des comparaisons de la ferme (sans débit de vanne chez Tlaloc, d'accord av
 
 ## Parcelles (juge OTF)
 
-| Parcelle | Surface (m²) | Serre | Eau OTF (mm) | Eau Tlaloc (mm) | Perdue OTF | Perdue Tlaloc | Stress OTF (j) | Stress Tlaloc (j) | Non placée OTF |
-|---|---|---|---|---|---|---|---|---|---|
-| pa1 | 210 | oui | 611,22 | 1 096,09 | 18,72 | 260,95 | 30 | 0 | 35,05 |
-| pa2 | 210 | oui | 607,39 | 1 066,1 | 26,48 | 237,37 | 24 | 0 | 34,67 |
-| pa3 | 210 | oui | 589,63 | 1 006,66 | 45,91 | 218,23 | 6 | 0 | 31,62 |
-| pa4 | 210 | oui | 540,2 | 766,95 | 24,28 | 241,16 | 36 | 0 | 29,77 |
-| pa5 | 137,5 | oui | 716,87 | 1 011,65 | 149,83 | 142,27 | 73 | 0 | 31,09 |
-| pa61 | 137,5 | oui | 545,3 | 797,9 | 27,77 | 220,47 | 16 | 0 | 31,83 |
-| pa62 (hors comparaison) | 140 | oui | 583,35 | 0 | 33,55 | 0 | 24 | 350 | 34,25 |
-| pj1 | 300 | non | 373,19 | 632,88 | 129,38 | 119,16 | 46 | 0 | 34,11 |
-| pj2 | 300 | non | 355,44 | 694,31 | 111,44 | 214,92 | 58 | 0 | 11,76 |
-| pj3 | 300 | non | 398,67 | 669,04 | 124,07 | 137,96 | 65 | 0 | 15,49 |
-| pj4 | 300 | non | 346,37 | 625,14 | 104,93 | 139,93 | 41 | 0 | 6,95 |
-| pj5 | 300 | non | 328,53 | 629,17 | 103,93 | 160,94 | 56 | 0 | 9,46 |
-| pj6 | 300 | non | 225,76 | 494,72 | 61,05 | 109,96 | 15 | 0 | 3,83 |
-| pj7 | 300 | non | 364,04 | 770,15 | 124,42 | 255,68 | 69 | 0 | 14,55 |
-| pj8 | 300 | non | 297,71 | 599,18 | 79,36 | 138,93 | 26 | 0 | 15,55 |
-| ppep | 120 | non | 332,57 | 592,68 | 125,32 | 116,98 | 32 | 0 | 7,26 |
+| Parcelle | Surface (m²) | Serre | Eau OTF (mm) | Eau Tlaloc (mm) | Perdue OTF | Perdue Tlaloc | Stress OTF (j) | Stress Tlaloc (j) | Non placée OTF | Non placée Tlaloc |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pa1 | 210 | oui | 611,22 | 1 096,09 | 18,72 | 260,95 | 30 | 0 | 35,05 | 0 |
+| pa2 | 210 | oui | 607,39 | 1 066,1 | 26,48 | 237,37 | 24 | 0 | 34,67 | 0 |
+| pa3 | 210 | oui | 589,63 | 1 006,66 | 45,91 | 218,23 | 6 | 0 | 31,62 | 0 |
+| pa4 | 210 | oui | 540,2 | 766,95 | 24,28 | 241,16 | 36 | 0 | 29,77 | 0 |
+| pa5 | 137,5 | oui | 716,87 | 1 011,65 | 149,83 | 142,27 | 73 | 0 | 31,09 | 0 |
+| pa61 | 137,5 | oui | 545,3 | 797,9 | 27,77 | 220,47 | 16 | 0 | 31,83 | 0 |
+| pa62 (hors comparaison) | 140 | oui | 583,35 | 0 | 33,55 | 0 | 24 | 350 | 34,25 | 0 |
+| pj1 | 300 | non | 373,19 | 632,88 | 129,38 | 119,16 | 46 | 0 | 34,11 | 0 |
+| pj2 | 300 | non | 355,44 | 694,31 | 111,44 | 214,92 | 58 | 0 | 11,76 | 0 |
+| pj3 | 300 | non | 398,67 | 669,04 | 124,07 | 137,96 | 65 | 0 | 15,49 | 0 |
+| pj4 | 300 | non | 346,37 | 625,14 | 104,93 | 139,93 | 41 | 0 | 6,95 | 1,78 |
+| pj5 | 300 | non | 328,53 | 629,17 | 103,93 | 160,94 | 56 | 0 | 9,46 | 0 |
+| pj6 | 300 | non | 225,76 | 494,72 | 61,05 | 109,96 | 15 | 0 | 3,83 | 0 |
+| pj7 | 300 | non | 364,04 | 770,15 | 124,42 | 255,68 | 69 | 0 | 14,55 | 0 |
+| pj8 | 300 | non | 297,71 | 599,18 | 79,36 | 138,93 | 26 | 0 | 15,55 | 0 |
+| ppep | 120 | non | 332,57 | 592,68 | 125,32 | 116,98 | 32 | 0 | 7,26 | 0 |
 
 Les arrosages de Tlaloc sont lus un par un, à leurs heures (`plan-tlaloc-<année>-arrosages.csv`) : le juge horaire (Tlaloc) les place à l'heure de leur début, le juge journalier (OTF) les compte dans leur jour. Chacun entre au sol pour la part que le plan de Tlaloc compte (`mm_sol`, un bassinage court pour un quart) ; « eau apportée » les garde en entier.
 

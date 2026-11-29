@@ -157,3 +157,41 @@ export function verifierPassages(passages: readonly PassagePlan[], plan: readonl
   const reste = [...sommes.keys()];
   if (reste.length > 0) throw new Error(`passages hors du plan : ${reste.slice(0, 3).join(', ')}${reste.length > 3 ? '…' : ''}`);
 }
+
+/**
+ * L'« eau sans créneau » de Tlaloc (contrat du banc, § 7 bis, eau non placée ;
+ * accord du 27/11) : le complément que le plan du jour voulait ajouter sans
+ * trouver de créneau libre, non arrosé et absent de `mm`. Elle est dans le JSON
+ * du plan, `evenements[].sans_creneau_par_parcelle`, en mm sur la surface de la
+ * parcelle ; un jour sans eau sans créneau n'a pas la clé.
+ */
+export type SansCreneau = { date: string; parcelle: string; mm: number };
+
+type JourPlanJson = { date?: unknown; sans_creneau?: unknown; sans_creneau_mm?: unknown; sans_creneau_par_parcelle?: unknown };
+
+export function lireSansCreneau(json: unknown, annee: number): SansCreneau[] {
+  const d = json as { format?: unknown; annee?: unknown; evenements?: unknown };
+  if (d?.format !== 'banc-opuntia-plan') throw new Error(`format du plan inattendu : « ${String(d?.format)} »`);
+  if (d.annee !== annee) throw new Error(`le plan est de ${String(d.annee)}, pas de ${annee}`);
+  if (!Array.isArray(d.evenements)) throw new Error('plan sans evenements[]');
+  const sortie: SansCreneau[] = [];
+  const vus = new Set<string>();
+  for (const e of d.evenements as JourPlanJson[]) {
+    const date = e?.date;
+    if (typeof date !== 'string' || !estDate(date) || !date.startsWith(`${annee}-`)) throw new Error(`événement à la date illisible ou hors de ${annee} : ${String(date)}`);
+    if (vus.has(date)) throw new Error(`${date} : deux événements le même jour`);
+    vus.add(date);
+    const total = e.sans_creneau_mm;
+    if (typeof total !== 'number' || !Number.isFinite(total) || total < 0) throw new Error(`${date} : sans_creneau_mm illisible`);
+    const parParcelle = e.sans_creneau_par_parcelle ?? {};
+    if (typeof parParcelle !== 'object' || parParcelle === null || Array.isArray(parParcelle)) throw new Error(`${date} : sans_creneau_par_parcelle illisible`);
+    const entrees = Object.entries(parParcelle as Record<string, unknown>);
+    // Le total du jour et le détail par parcelle se correspondent : l'un n'existe pas sans l'autre.
+    if ((total > 0) !== (entrees.length > 0)) throw new Error(`${date} : sans_creneau_mm (${total}) et sans_creneau_par_parcelle (${entrees.length} parcelles) ne se correspondent pas`);
+    for (const [parcelle, mm] of entrees) {
+      if (typeof mm !== 'number' || !Number.isFinite(mm) || mm < 0) throw new Error(`${date} : eau sans créneau illisible pour ${parcelle}`);
+      sortie.push({ date, parcelle, mm });
+    }
+  }
+  return sortie;
+}

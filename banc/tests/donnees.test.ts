@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fenetreMeteo, jourSuivant, joursEntre, estDate } from '../src/dates.ts';
 import { assembler, ecrireCsv, extraire, lireCsv, lireJournalier } from '../src/meteo.ts';
 import { lireTableKc } from '../src/kc.ts';
-import { COLONNES_ARROSAGES, lireArrosagesTlaloc, lirePlanTlaloc, verifierPassages } from '../src/plan-tlaloc.ts';
+import { COLONNES_ARROSAGES, lireArrosagesTlaloc, lirePlanTlaloc, lireSansCreneau, verifierPassages } from '../src/plan-tlaloc.ts';
 import { JEU_TLALOC } from '../../src/moteur.ts';
 import { analyserCouverture, bornesCouverture } from '../src/couverture.ts';
 import { urlPrevisionsPrecedentes, urlReanalyse, variablesPrevisions } from '../src/open-meteo.ts';
@@ -137,6 +137,29 @@ test('arrosages des 3 années : ils redonnent le plan, et la part au sol des bas
       assert.ok(Math.abs(auSol - p.mm_sol) <= 0.0005 + 1e-9, `${annee}, ${p.date} ${p.parcelle} ${p.debut} : ${auSol} contre ${p.mm_sol}`);
     }
   }
+});
+
+test('eau sans créneau de Tlaloc : lue par parcelle dans le JSON du plan, les incohérences refusées', () => {
+  const jour = (date: string, x: Record<string, unknown> = {}) => ({ date, fond: false, plan: false, complements: 0, suspensions: [], sans_creneau: 0, sans_creneau_mm: 0, ...x });
+  const plan = (evenements: unknown[], annee = 2019) => ({ format: 'banc-opuntia-plan', version: 1, annee, evenements });
+  const avec = jour('2019-06-23', { sans_creneau: 2, sans_creneau_mm: 3.5, sans_creneau_par_parcelle: { pj4: 1.78, pa1: 1.72 } });
+  assert.deepEqual(lireSansCreneau(plan([jour('2019-06-22'), avec]), 2019), [
+    { date: '2019-06-23', parcelle: 'pj4', mm: 1.78 }, { date: '2019-06-23', parcelle: 'pa1', mm: 1.72 },
+  ]);
+  assert.throws(() => lireSansCreneau({ ...plan([]), format: 'autre' }, 2019), /format du plan/);
+  assert.throws(() => lireSansCreneau(plan([]), 2013), /le plan est de 2019/);
+  assert.throws(() => lireSansCreneau(plan([jour('2018-12-31')]), 2019), /hors de 2019/);
+  assert.throws(() => lireSansCreneau(plan([jour('2019-06-22'), jour('2019-06-22')]), 2019), /deux événements/);
+  assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_mm: 1 })]), 2019), /ne se correspondent pas/);
+  assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_par_parcelle: { pa1: 1 } })]), 2019), /ne se correspondent pas/);
+  assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_mm: 1, sans_creneau_par_parcelle: { pa1: -1 } })]), 2019), /illisible pour pa1/);
+});
+
+test('eau sans créneau des 3 années : 0 en 2009 et 2013, 1,78 mm sur pj4 le 23 juin 2019 (LISEZMOI de la démo)', () => {
+  const lire = (annee: number) => lireSansCreneau(JSON.parse(readFileSync(new URL(`../demo/${annee}/plan-tlaloc-${annee}.json`, import.meta.url), 'utf8')), annee);
+  assert.deepEqual(lire(2009), []);
+  assert.deepEqual(lire(2013), []);
+  assert.deepEqual(lire(2019), [{ date: '2019-06-23', parcelle: 'pj4', mm: 1.78 }]);
 });
 
 test('couverture de l\'archive des prévisions', () => {

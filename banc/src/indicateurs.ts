@@ -7,9 +7,8 @@
  * en place, ou état inconnu) n'entre dans aucun compte de jours, et leurs
  * nombres sont publiés à côté.
  *
- * Pas encore ici : la stabilité des plans et l'eau non placée, qui demandent
- * l'historique des plans de chaque côté (PR « données seules » de Nicolas,
- * côté OTF du rejeu).
+ * Pas ici : l'eau non placée, qui vient des plans de chaque côté et non du
+ * juge (`rejeu.ts`), et la stabilité des plans (passe 2).
  */
 import { pAjuste } from '../../src/moteur.ts';
 import { auCentieme } from './classement.ts';
