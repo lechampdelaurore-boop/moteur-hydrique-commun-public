@@ -7,8 +7,8 @@ Contrat : `docs/contrat-banc-essai.md`. Le banc rejoue 3 années entières (une 
 - PR 1 : chargement des données et classement des années. Kc et durées de stade de Nicolas, lecture du plan de Tlaloc, réanalyse d'Open-Meteo, classement, météo des 3 années retenues.
 - PR 2 (n° 18, fusionnée le 28/11) : rejeu et indicateurs, passe 1 (prévisions parfaites). ETM (`etm.ts`), lecture de l'export de la démo (`export-demo.ts`), sol du juge (`sol.ts`), juge (`juge.ts`), côté OTF (`cote-otf.ts`), indicateurs (`indicateurs.ts`).
 - Suite de la PR 2 (n° 20, fusionnée le 29/11) : le juge lit les arrosages de Tlaloc un par un, à leurs heures (`plan-tlaloc.ts`, `rejeu.ts` ; contrat § 7 bis et § 10).
-- **Suite (en cours) : l'« eau sans créneau » de Tlaloc dans l'eau non placée, parcelle par parcelle** (`plan-tlaloc.ts`, `rejeu.ts` ; contrat § 7 bis et § 10).
-- PR 3 : passe 2 (prévisions archivées) et rapport.
+- Suite (n° 21 et 22, 29/11) : l'« eau sans créneau » de Tlaloc dans l'eau non placée, parcelle par parcelle, et son total du jour vérifié (`plan-tlaloc.ts`, `rejeu.ts` ; contrat § 7 bis et § 10).
+- PR 3 : passe 2 (prévisions archivées) et rapport. **Passe 2 omise** pour 2009, 2013 et 2019 (aucune n'est dans l'archive des prévisions, contrat § 6) ; chaque rapport le dit en tête.
 
 ## Contenu
 

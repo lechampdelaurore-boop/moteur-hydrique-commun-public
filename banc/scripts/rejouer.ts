@@ -10,6 +10,7 @@
  *   banc/demo/<année>/plan-tlaloc-<année>.json      son JSON : l'« eau sans créneau » par parcelle (Nicolas)
  *   banc/demo/materiel-otf.json                     { "<parcelle>": { "kind": "drip" | "sprinkler", "debit_mm_h": n } }
  *   banc/donnees/kc-stades-tlaloc.json, banc/donnees/sol-tlaloc.json
+ *   banc/donnees/couverture-previsions.json         la passe 2 est-elle possible ? (§ 6)
  * et la logique du module OTF dans un clone de son dépôt public (MODULE_OTF,
  * sinon ../module-irrigation-otf-public). Écrit banc/rapport/rejeu-<année>.json et .md.
  *
@@ -25,7 +26,7 @@ import { pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
 import { lireArrosagesTlaloc, lirePlanTlaloc, lireSansCreneau } from '../src/plan-tlaloc.ts';
-import { rapportAnnee, rejouerAnnee } from '../src/rejeu.ts';
+import { etatPasse2, rapportAnnee, rejouerAnnee, type CouverturePrevisions } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
 const BANC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -41,12 +42,13 @@ const annees = values.annee?.map(Number) ?? Object.values(classement.choix).map(
 const tableKc = lireTableKc(JSON.parse(lire('donnees/kc-stades-tlaloc.json')));
 const tableSol = lireTableSol(JSON.parse(lire('donnees/sol-tlaloc.json')));
 const materiels = new Map(Object.entries(JSON.parse(lire('demo/materiel-otf.json')) as Record<string, MaterielOtf>));
+const couverture = JSON.parse(lire('donnees/couverture-previsions.json')) as CouverturePrevisions;
 
 mkdirSync(path.join(BANC, 'rapport'), { recursive: true });
 for (const annee of annees) {
   const { parcelles } = lireExportDemo(JSON.parse(lire(`demo/${annee}/export-demo-${annee}.json`)), tableKc);
   const rapport = rejouerAnnee({
-    annee, parcelles, tableKc, tableSol, materiels, module,
+    annee, parcelles, tableKc, tableSol, materiels, module, passe2: etatPasse2(annee, couverture),
     // Le sol du juge jour par jour pour une serre de 2019 (demande de Nicolas, 28/11).
     detail: annee === 2019 ? ['pa1'] : undefined,
     planTlaloc: lirePlanTlaloc(lire(`demo/${annee}/plan-tlaloc-${annee}.csv`)),
