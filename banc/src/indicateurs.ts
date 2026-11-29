@@ -43,7 +43,10 @@ export type IndicateursParcelle = {
   ecart_besoin_somme_mm: number;
   ecart_besoin_absolu_mm: number;
   jours_avec_arrosage: number;
+  /** Passages d'une vanne ou d'un matériel (§ 7 bis, charge pour le maraîcher), bassinages compris. */
   nombre_arrosages: number;
+  /** Dont les bassinages. */
+  nombre_bassinages: number;
 };
 
 /**
@@ -78,6 +81,7 @@ export function indicateurs(jours: readonly JourJuge[], apports: readonly Apport
     ecart_besoin_somme_mm: 0, ecart_besoin_absolu_mm: 0,
     jours_avec_arrosage: new Set(duPlan.map((a) => a.date)).size,
     nombre_arrosages: duPlan.length,
+    nombre_bassinages: duPlan.filter((a) => a.bassinage).length,
   };
 
   for (const j of annee) {
@@ -127,6 +131,7 @@ export type IndicateursFerme = {
   /** Les jours en moyenne pondérée par la surface, et le nombre de parcelles touchées (au moins un jour). */
   jours: Record<'jours_seuil_propre' | 'jours_seuil_commun' | 'jours_stress' | 'jours_reserve_vide', { moyenne: number; parcelles: number }>;
   nombre_arrosages: number;
+  nombre_bassinages: number;
 };
 
 /** L'échelle de la ferme (§ 7 bis) : mm et jours pondérés par la surface. */
@@ -151,5 +156,6 @@ export function indicateursFerme(parcelles: readonly { surface_m2: number; ind: 
       jours_reserve_vide: jours('jours_reserve_vide'),
     },
     nombre_arrosages: parcelles.reduce((s, p) => s + p.ind.nombre_arrosages, 0),
+    nombre_bassinages: parcelles.reduce((s, p) => s + p.ind.nombre_bassinages, 0),
   };
 }

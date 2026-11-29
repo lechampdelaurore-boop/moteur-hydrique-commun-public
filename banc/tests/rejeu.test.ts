@@ -5,14 +5,15 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JEU_OTF, JEU_TLALOC } from '../../src/moteur.ts';
 import { chargerModuleOtf, type MaterielOtf } from '../src/cote-otf.ts';
 import { joursEntre } from '../src/dates.ts';
 import { etmSerie } from '../src/etm.ts';
 import { lireExportDemo } from '../src/export-demo.ts';
-import { pluieHoraire } from '../src/juge.ts';
+import { juger, pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
-import type { LignePlan } from '../src/plan-tlaloc.ts';
+import type { LignePlan, PassagePlan } from '../src/plan-tlaloc.ts';
 import { arrosagesTlaloc, instantParis, rapportAnnee, rattrapageDuLundi, rejouerAnnee } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
@@ -32,28 +33,64 @@ const ligne = (date: string, parcelle: string, mm: number, bassinage = 0): Ligne
   reserve_facile_pct_opuntia: null, rfu_mm_opuntia: null, kc_opuntia: null,
 });
 
-test('plan de Tlaloc en arrosages : l\'arrosage du jour à son heure, le bassinage à part, avec sa durée', () => {
-  const { arrosages, apports } = arrosagesTlaloc(
-    [ligne('2019-07-01', 'pa1', 6.5, 0.5), ligne('2019-07-01', 'pa2', 4), ligne('2019-07-02', 'pa1', 0)],
-    'pa1', { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } },
-  );
+const passage = (date: string, parcelle: string, debut: string, fin: string, mm: number, mm_sol: number, origine: PassagePlan['origine']): PassagePlan => ({
+  date, parcelle, vanne: 'v1', debut, fin, mm, mm_sol, origine,
+});
+/** Les passages d'un plan imaginaire : un seul passage de fond par jour arrosé, de 6 h à 6 h 30. */
+const passagesDu = (plan: readonly LignePlan[]) => plan.filter((l) => l.mm > 0).map((l) => passage(l.date, l.parcelle, '06:00', '06:30', l.mm, l.mm_sol, 'fond'));
+
+test('arrosages de Tlaloc un par un : chacun à ses heures, au sol pour sa part `mm_sol`, entier dans l\'eau apportée', () => {
+  const { arrosages, apports } = arrosagesTlaloc([
+    passage('2019-07-01', 'pa1', '04:00', '04:15', 2.5, 2.5, 'fond'), // heure d'été : UTC + 2
+    passage('2019-07-01', 'pa2', '05:00', '05:10', 4, 4, 'fond'),
+    passage('2019-07-01', 'pa1', '07:50', '08:42', 7.5, 7.5, 'complement'),
+    passage('2019-07-01', 'pa1', '11:00', '11:03', 0.171, 0.043, 'bassinage'),
+    passage('2019-01-15', 'pa1', '13:00', '13:03', 0.2, 0, 'bassinage'), // heure d'hiver : UTC + 1 ; rien au sol
+  ], 'pa1');
   assert.deepEqual(arrosages, [
-    { debut: '2019-07-01T04:00:00.000Z', fin: null, mm: 6, type: 'arrosage', nature: 'banc-tlaloc' },
-    { debut: '2019-07-01T11:00:00.000Z', fin: '2019-07-01T11:05:00.000Z', mm: 0.5, type: 'bassinage', nature: 'banc-tlaloc' },
+    { debut: '2019-07-01T02:00:00.000Z', fin: '2019-07-01T02:15:00.000Z', mm: 2.5, type: 'arrosage', nature: 'banc-tlaloc-fond' },
+    { debut: '2019-07-01T05:50:00.000Z', fin: '2019-07-01T06:42:00.000Z', mm: 7.5, type: 'arrosage', nature: 'banc-tlaloc-complement' },
+    // Le bassinage entre comme un arrosage pour sa part au sol : le jeu Tlaloc ne la réduit pas une seconde fois.
+    { debut: '2019-07-01T09:00:00.000Z', fin: '2019-07-01T09:03:00.000Z', mm: 0.043, type: 'arrosage', nature: 'banc-tlaloc-bassinage' },
   ]);
-  assert.deepEqual(apports, [{ date: '2019-07-01', mm: 6, bassinage: false }, { date: '2019-07-01', mm: 0.5, bassinage: true }]);
+  assert.deepEqual(apports, [
+    { date: '2019-07-01', mm: 2.5, bassinage: false }, { date: '2019-07-01', mm: 7.5, bassinage: false },
+    { date: '2019-07-01', mm: 0.171, bassinage: true }, { date: '2019-01-15', mm: 0.2, bassinage: true },
+  ]);
 });
 
-test('le bassinage entre au sol pour sa part `mm_sol`, et reste entier dans l\'eau apportée (Nicolas, 28/11)', () => {
-  const l = { ...ligne('2019-07-01', 'pa1', 6.5, 0.5), mm_sol: 6.12 }; // 6 mm d'arrosage, 0,5 mm bassinés dont 0,12 mm au sol
-  const heures = { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } };
-  const { arrosages, apports } = arrosagesTlaloc([l], 'pa1', heures);
-  assert.deepEqual(arrosages.map((a) => [a.type, a.mm]), [['arrosage', 6], ['bassinage', 0.12]]);
-  assert.deepEqual(apports.map((a) => [a.bassinage, a.mm]), [[false, 6], [true, 0.5]]);
-  // Un bassinage qui n'arrive pas au sol n'est pas un arrosage du juge, mais reste dans l'eau apportée.
-  const r = arrosagesTlaloc([{ ...l, mm_sol: 6 }], 'pa1', heures);
-  assert.deepEqual(r.arrosages.map((a) => a.type), ['arrosage']);
-  assert.equal(r.apports.length, 2);
+test('le juge horaire lit l\'heure de l\'arrosage ; le juge journalier ne compte que le jour', () => {
+  // Une culture au Kc de 1 et aux racines de 10 cm (RU 16 mm), en plein champ ; le 1er juillet, 20 mm de pluie à 15 h.
+  const tableSol = lireTableSol({
+    source: 'test', theta_u_mm_m: 160, racines_depart_m: { semis: 0.1, plant: 0.15 }, racines_borne_m: 0.6,
+    sans_culture: { zr_m: 0.3, p: 0.4 }, cultures: [{ culture: 'X', p: 0.5, racines_max_m: 0.1 }],
+  });
+  const tableKc = { source: 'test', regle: { facteur_serre: 0.7, kc_sol_nu: 0.4 }, cultures: [{ culture: 'X', kc_ini: 1, kc_mid: 1, source: 'test', implantation_a_debut_recolte_j: [17], recolte_j: [425] }] };
+  const cultures = [{ culture: 'X', implantation: '2018-10-15', debut_recolte: '2018-11-01', fin_recolte: '2019-12-31', surface_m2: 100, plant: false }];
+  const jours = joursEntre('2018-10-15', '2019-12-31');
+  const J = '2019-07-01';
+  const meteo = jours.map((date) => ({ date, et0_mm: 4, pluie_mm: date === J ? 20 : 0 }));
+  const heures = pluieHoraire({
+    hourly_units: { precipitation: 'mm' },
+    hourly: {
+      time: jours.flatMap((d) => Array.from({ length: 24 }, (_, i) => `${d}T${String(i).padStart(2, '0')}:00`)),
+      precipitation: jours.flatMap((d) => Array.from({ length: 24 }, (_, i) => (d === J && i === 15 ? 20 : 0))),
+    },
+  });
+  const jugeA = (debut: string, fin: string, jeu: typeof JEU_OTF) => {
+    const { arrosages } = arrosagesTlaloc([passage(J, 'pa1', debut, fin, 10, 10, 'fond')], 'pa1');
+    return juger({ annee: 2019, serre: false, cultures, meteo, heures, tableKc, tableSol, arrosages }, jeu).find((j) => j.date === J)!;
+  };
+  // Jeu Tlaloc : arrosé à 2 h, l'eau est bue avant l'averse et rien ne draine à cause de l'arrosage ; arrosé à 20 h, après
+  // l'averse qui a rempli le sol, une bonne part de l'arrosage draine.
+  const matin = jugeA('02:00', '02:30', JEU_TLALOC);
+  const soir = jugeA('20:00', '20:30', JEU_TLALOC);
+  assert.equal(matin.arrosage_mm, 10);
+  assert.equal(soir.arrosage_mm, 10);
+  assert.ok(Math.abs(matin.eau_perdue_mm!) < 1e-9, `matin : ${matin.eau_perdue_mm}`);
+  assert.ok(soir.eau_perdue_mm! > 5, `soir : ${soir.eau_perdue_mm}`);
+  // Jeu OTF (journalier) : la même chose aux deux heures.
+  assert.deepEqual(jugeA('02:00', '02:30', JEU_OTF), jugeA('20:00', '20:30', JEU_OTF));
 });
 
 test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme et le rapport', { skip: ABSENT && 'clone du module absent' }, async () => {
@@ -81,13 +118,15 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   const materiels = new Map<string, MaterielOtf>([['pa1', { kind: 'drip', debit_mm_h: 5 }], ['pa2', { kind: 'sprinkler', debit_mm_h: 8 }]]);
   const r = rejouerAnnee({
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    heuresTlaloc: { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } },
+    passagesTlaloc: passagesDu(planTlaloc),
     module: await chargerModuleOtf(RACINE),
   });
 
   const pa1 = r.parcelles.find((p) => p.id === 'pa1')!;
   assert.equal(pa1.tlaloc.juge_otf.eau_apportee_mm, 1095); // 365 × 3
   assert.equal(pa1.tlaloc.juge_tlaloc.eau_apportee_mm, 1095);
+  assert.equal(pa1.tlaloc.juge_otf.nombre_arrosages, 365);
+  assert.equal(pa1.tlaloc.juge_otf.nombre_bassinages, 0);
   // Sous serre, OTF apporte l'ETM de chaque semaine où la tomate est en place (0 sans culture, D-045), sauf les restes
   // sous la dose minimale (3 mm au goutte-à-goutte), comptés en eau non placée ; sur l'année, à une semaine près.
   const et0 = new Map(meteo.map((m) => [m.date, m.et0_mm]));
@@ -104,10 +143,13 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.equal(r.ferme.otf.juge_otf.surface_m2, 300);
   assert.equal(r.ferme.tlaloc.juge_otf.mm.eau_apportee_mm, Math.round(((1095 * 200 + 730 * 100) / 300) * 100) / 100);
   assert.deepEqual(r.hors_comparaison, []);
+  // Les passages doivent redonner le plan jour par jour.
+  const module = await chargerModuleOtf(RACINE);
+  assert.throws(() => rejouerAnnee({ annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels, module, passagesTlaloc: passagesDu(planTlaloc).slice(1) }), /2019-01-01 pa1 : les passages font mm = 0\.000, le plan 3/);
   // Rattrapage du lundi (§ 7 ter) : sans culture en place, rien à rattraper ; sous serre sans eau, la tomate a un manque à rattraper.
   const entree = {
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    heuresTlaloc: { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } },
+    passagesTlaloc: passagesDu(planTlaloc),
     module: await chargerModuleOtf(RACINE),
   };
   assert.equal(rattrapageDuLundi(entree, 'pa1', '2019-03-04', []), 0);
@@ -120,7 +162,7 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   const r2 = rejouerAnnee({
     annee: 2019, parcelles: parcelles.map((p) => ({ ...p, sans_debit: p.id === 'pa2' })), planTlaloc, meteo, heures, tableKc, tableSol, materiels,
     detail: ['pa1'],
-    heuresTlaloc: { arrosage: '06:00', bassinage: { heure: '13:00', duree_s: 300 } },
+    passagesTlaloc: passagesDu(planTlaloc),
     module: await chargerModuleOtf(RACINE),
   });
   assert.deepEqual(r2.hors_comparaison, ['pa2']);

@@ -23,7 +23,8 @@
           "ecart_besoin_somme_mm": 15.06,
           "ecart_besoin_absolu_mm": 55.51,
           "jours_avec_arrosage": 74,
-          "nombre_arrosages": 74
+          "nombre_arrosages": 74,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
@@ -40,7 +41,8 @@
           "ecart_besoin_somme_mm": 15.06,
           "ecart_besoin_absolu_mm": 55.51,
           "jours_avec_arrosage": 74,
-          "nombre_arrosages": 74
+          "nombre_arrosages": 74,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 23.49
       },
@@ -49,35 +51,37 @@
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1093.29,
-          "eau_apportee_sans_bassinage_mm": 779.39,
-          "eau_perdue_mm": 273.16,
+          "eau_apportee_mm": 1092.48,
+          "eau_apportee_sans_bassinage_mm": 780.41,
+          "eau_perdue_mm": 273.54,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 4,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 278.56,
-          "ecart_besoin_absolu_mm": 378.75,
+          "ecart_besoin_somme_mm": 278.94,
+          "ecart_besoin_absolu_mm": 378.65,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 648
+          "nombre_arrosages": 2155,
+          "nombre_bassinages": 1825
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1093.29,
-          "eau_apportee_sans_bassinage_mm": 779.39,
-          "eau_perdue_mm": 213.75,
+          "eau_apportee_mm": 1092.48,
+          "eau_apportee_sans_bassinage_mm": 780.41,
+          "eau_perdue_mm": 273.07,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 4,
-          "jours_seuil_commun": 4,
+          "jours_seuil_propre": 1,
+          "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 219.22,
-          "ecart_besoin_absolu_mm": 378.42,
+          "ecart_besoin_somme_mm": 278.94,
+          "ecart_besoin_absolu_mm": 378.65,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 648
+          "nombre_arrosages": 2155,
+          "nombre_bassinages": 1825
         },
         "eau_non_placee_mm": null
       }
@@ -103,7 +107,8 @@
           "ecart_besoin_somme_mm": 13.07,
           "ecart_besoin_absolu_mm": 66.7,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
@@ -120,7 +125,8 @@
           "ecart_besoin_somme_mm": 13.07,
           "ecart_besoin_absolu_mm": 66.7,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 30.55
       },
@@ -129,35 +135,37 @@
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1044.9,
-          "eau_apportee_sans_bassinage_mm": 731,
-          "eau_perdue_mm": 233.1,
+          "eau_apportee_mm": 1044.15,
+          "eau_apportee_sans_bassinage_mm": 732.08,
+          "eau_perdue_mm": 233.42,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
-          "jours_seuil_commun": 2,
+          "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 237.71,
-          "ecart_besoin_absolu_mm": 341.35,
+          "ecart_besoin_somme_mm": 238.06,
+          "ecart_besoin_absolu_mm": 341.28,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 651
+          "nombre_arrosages": 2154,
+          "nombre_bassinages": 1825
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1044.9,
-          "eau_apportee_sans_bassinage_mm": 731,
-          "eau_perdue_mm": 175,
+          "eau_apportee_mm": 1044.15,
+          "eau_apportee_sans_bassinage_mm": 732.08,
+          "eau_perdue_mm": 233.08,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 9,
-          "jours_seuil_commun": 9,
+          "jours_seuil_propre": 1,
+          "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 178.31,
-          "ecart_besoin_absolu_mm": 341.52,
+          "ecart_besoin_somme_mm": 238.06,
+          "ecart_besoin_absolu_mm": 341.28,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 651
+          "nombre_arrosages": 2154,
+          "nombre_bassinages": 1825
         },
         "eau_non_placee_mm": null
       }
@@ -183,7 +191,8 @@
           "ecart_besoin_somme_mm": 33.87,
           "ecart_besoin_absolu_mm": 87.96,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 353,
@@ -200,7 +209,8 @@
           "ecart_besoin_somme_mm": 33.87,
           "ecart_besoin_absolu_mm": 87.96,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 29.48
       },
@@ -209,35 +219,37 @@
           "jours_comptes": 353,
           "jours_sans_culture": 12,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 994.21,
-          "eau_apportee_sans_bassinage_mm": 680.31,
-          "eau_perdue_mm": 219.14,
+          "eau_apportee_mm": 993.46,
+          "eau_apportee_sans_bassinage_mm": 681.39,
+          "eau_perdue_mm": 219.64,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 3,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 226.6,
-          "ecart_besoin_absolu_mm": 309.15,
+          "ecart_besoin_somme_mm": 227.06,
+          "ecart_besoin_absolu_mm": 309.07,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 642
+          "nombre_arrosages": 2140,
+          "nombre_bassinages": 1825
         },
         "juge_tlaloc": {
           "jours_comptes": 353,
           "jours_sans_culture": 12,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 994.21,
-          "eau_apportee_sans_bassinage_mm": 680.31,
-          "eau_perdue_mm": 159.95,
+          "eau_apportee_mm": 993.46,
+          "eau_apportee_sans_bassinage_mm": 681.39,
+          "eau_perdue_mm": 219.5,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 3,
-          "jours_seuil_commun": 3,
+          "jours_seuil_propre": 1,
+          "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 167.29,
-          "ecart_besoin_absolu_mm": 309.83,
+          "ecart_besoin_somme_mm": 227.06,
+          "ecart_besoin_absolu_mm": 309.07,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 642
+          "nombre_arrosages": 2140,
+          "nombre_bassinages": 1825
         },
         "eau_non_placee_mm": null
       }
@@ -263,7 +275,8 @@
           "ecart_besoin_somme_mm": 19.03,
           "ecart_besoin_absolu_mm": 64.38,
           "jours_avec_arrosage": 67,
-          "nombre_arrosages": 67
+          "nombre_arrosages": 67,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 359,
@@ -280,7 +293,8 @@
           "ecart_besoin_somme_mm": 19.03,
           "ecart_besoin_absolu_mm": 64.38,
           "jours_avec_arrosage": 67,
-          "nombre_arrosages": 67
+          "nombre_arrosages": 67,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 22.85
       },
@@ -289,35 +303,37 @@
           "jours_comptes": 359,
           "jours_sans_culture": 6,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 766.4,
-          "eau_apportee_sans_bassinage_mm": 528.33,
-          "eau_perdue_mm": 254.01,
+          "eau_apportee_mm": 766.54,
+          "eau_apportee_sans_bassinage_mm": 527.93,
+          "eau_perdue_mm": 254.16,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 5,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 259.32,
-          "ecart_besoin_absolu_mm": 329.24,
+          "ecart_besoin_somme_mm": 259.46,
+          "ecart_besoin_absolu_mm": 329.4,
           "jours_avec_arrosage": 289,
-          "nombre_arrosages": 395
+          "nombre_arrosages": 431,
+          "nombre_bassinages": 179
         },
         "juge_tlaloc": {
           "jours_comptes": 359,
           "jours_sans_culture": 6,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 766.4,
-          "eau_apportee_sans_bassinage_mm": 528.33,
-          "eau_perdue_mm": 89.71,
+          "eau_apportee_mm": 766.54,
+          "eau_apportee_sans_bassinage_mm": 527.93,
+          "eau_perdue_mm": 255.4,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 213,
-          "jours_seuil_commun": 213,
-          "jours_stress": 62,
+          "jours_seuil_propre": 1,
+          "jours_seuil_commun": 1,
+          "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 80.77,
-          "ecart_besoin_absolu_mm": 313.03,
+          "ecart_besoin_somme_mm": 259.46,
+          "ecart_besoin_absolu_mm": 329.4,
           "jours_avec_arrosage": 289,
-          "nombre_arrosages": 395
+          "nombre_arrosages": 431,
+          "nombre_bassinages": 179
         },
         "eau_non_placee_mm": null
       }
@@ -343,7 +359,8 @@
           "ecart_besoin_somme_mm": 144,
           "ecart_besoin_absolu_mm": 180.91,
           "jours_avec_arrosage": 82,
-          "nombre_arrosages": 82
+          "nombre_arrosages": 82,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
@@ -360,7 +377,8 @@
           "ecart_besoin_somme_mm": 144,
           "ecart_besoin_absolu_mm": 180.91,
           "jours_avec_arrosage": 82,
-          "nombre_arrosages": 82
+          "nombre_arrosages": 82,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 32.82
       },
@@ -369,35 +387,37 @@
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1001.69,
-          "eau_apportee_sans_bassinage_mm": 603.84,
-          "eau_perdue_mm": 146.87,
+          "eau_apportee_mm": 1001.36,
+          "eau_apportee_sans_bassinage_mm": 603.51,
+          "eau_perdue_mm": 147.89,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
-          "jours_seuil_commun": 2,
+          "jours_seuil_commun": 0,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 147.46,
-          "ecart_besoin_absolu_mm": 193.85,
+          "ecart_besoin_somme_mm": 148.51,
+          "ecart_besoin_absolu_mm": 194.17,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 630
+          "nombre_arrosages": 2146,
+          "nombre_bassinages": 1825
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 1001.69,
-          "eau_apportee_sans_bassinage_mm": 603.84,
-          "eau_perdue_mm": 70.27,
+          "eau_apportee_mm": 1001.36,
+          "eau_apportee_sans_bassinage_mm": 603.51,
+          "eau_perdue_mm": 143.46,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 18,
-          "jours_seuil_commun": 18,
+          "jours_seuil_propre": 1,
+          "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 73.21,
-          "ecart_besoin_absolu_mm": 178.82,
+          "ecart_besoin_somme_mm": 148.51,
+          "ecart_besoin_absolu_mm": 194.17,
           "jours_avec_arrosage": 365,
-          "nombre_arrosages": 630
+          "nombre_arrosages": 2146,
+          "nombre_bassinages": 1825
         },
         "eau_non_placee_mm": null
       }
@@ -423,7 +443,8 @@
           "ecart_besoin_somme_mm": 31.2,
           "ecart_besoin_absolu_mm": 110.79,
           "jours_avec_arrosage": 64,
-          "nombre_arrosages": 64
+          "nombre_arrosages": 64,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 336,
@@ -440,7 +461,8 @@
           "ecart_besoin_somme_mm": 31.2,
           "ecart_besoin_absolu_mm": 110.79,
           "jours_avec_arrosage": 64,
-          "nombre_arrosages": 64
+          "nombre_arrosages": 64,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 34.36
       },
@@ -449,35 +471,37 @@
           "jours_comptes": 336,
           "jours_sans_culture": 29,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 783.18,
-          "eau_apportee_sans_bassinage_mm": 714.54,
-          "eau_perdue_mm": 221.64,
+          "eau_apportee_mm": 783.2,
+          "eau_apportee_sans_bassinage_mm": 715.19,
+          "eau_perdue_mm": 221.84,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 228.17,
-          "ecart_besoin_absolu_mm": 300.49,
+          "ecart_besoin_somme_mm": 228.41,
+          "ecart_besoin_absolu_mm": 300.56,
           "jours_avec_arrosage": 343,
-          "nombre_arrosages": 482
+          "nombre_arrosages": 531,
+          "nombre_bassinages": 156
         },
         "juge_tlaloc": {
           "jours_comptes": 336,
           "jours_sans_culture": 29,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 783.18,
-          "eau_apportee_sans_bassinage_mm": 714.54,
-          "eau_perdue_mm": 209.05,
+          "eau_apportee_mm": 783.2,
+          "eau_apportee_sans_bassinage_mm": 715.19,
+          "eau_perdue_mm": 222.15,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 0,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 215.11,
-          "ecart_besoin_absolu_mm": 299.21,
+          "ecart_besoin_somme_mm": 228.41,
+          "ecart_besoin_absolu_mm": 300.56,
           "jours_avec_arrosage": 343,
-          "nombre_arrosages": 482
+          "nombre_arrosages": 531,
+          "nombre_bassinages": 156
         },
         "eau_non_placee_mm": null
       }
@@ -503,7 +527,8 @@
           "ecart_besoin_somme_mm": 15.44,
           "ecart_besoin_absolu_mm": 67.63,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 359,
@@ -520,7 +545,8 @@
           "ecart_besoin_somme_mm": 15.44,
           "ecart_besoin_absolu_mm": 67.63,
           "jours_avec_arrosage": 71,
-          "nombre_arrosages": 71
+          "nombre_arrosages": 71,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 25.63
       },
@@ -540,7 +566,8 @@
           "ecart_besoin_somme_mm": -548.73,
           "ecart_besoin_absolu_mm": 548.73,
           "jours_avec_arrosage": 0,
-          "nombre_arrosages": 0
+          "nombre_arrosages": 0,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 359,
@@ -557,7 +584,8 @@
           "ecart_besoin_somme_mm": -548.73,
           "ecart_besoin_absolu_mm": 548.73,
           "jours_avec_arrosage": 0,
-          "nombre_arrosages": 0
+          "nombre_arrosages": 0,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -583,7 +611,8 @@
           "ecart_besoin_somme_mm": 63.37,
           "ecart_besoin_absolu_mm": 98.57,
           "jours_avec_arrosage": 28,
-          "nombre_arrosages": 28
+          "nombre_arrosages": 28,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 364,
@@ -600,7 +629,8 @@
           "ecart_besoin_somme_mm": -44.94,
           "ecart_besoin_absolu_mm": 109.16,
           "jours_avec_arrosage": 28,
-          "nombre_arrosages": 28
+          "nombre_arrosages": 28,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 30.41
       },
@@ -611,16 +641,17 @@
           "jours_etat_inconnu": 0,
           "eau_apportee_mm": 637.69,
           "eau_apportee_sans_bassinage_mm": 637.69,
-          "eau_perdue_mm": 148.64,
+          "eau_perdue_mm": 148.66,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 1,
           "jours_seuil_commun": 10,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
           "ecart_besoin_somme_mm": 376.14,
-          "ecart_besoin_absolu_mm": 405.21,
+          "ecart_besoin_absolu_mm": 405.18,
           "jours_avec_arrosage": 218,
-          "nombre_arrosages": 218
+          "nombre_arrosages": 254,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 364,
@@ -628,16 +659,17 @@
           "jours_etat_inconnu": 0,
           "eau_apportee_mm": 637.69,
           "eau_apportee_sans_bassinage_mm": 637.69,
-          "eau_perdue_mm": 129.13,
+          "eau_perdue_mm": 125.9,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 5,
           "jours_seuil_commun": 5,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 267.84,
-          "ecart_besoin_absolu_mm": 327.73,
+          "ecart_besoin_somme_mm": 267.83,
+          "ecart_besoin_absolu_mm": 327.68,
           "jours_avec_arrosage": 218,
-          "nombre_arrosages": 218
+          "nombre_arrosages": 254,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -663,7 +695,8 @@
           "ecart_besoin_somme_mm": 77.43,
           "ecart_besoin_absolu_mm": 96,
           "jours_avec_arrosage": 37,
-          "nombre_arrosages": 37
+          "nombre_arrosages": 37,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 281,
@@ -680,7 +713,8 @@
           "ecart_besoin_somme_mm": -16.21,
           "ecart_besoin_absolu_mm": 89.09,
           "jours_avec_arrosage": 37,
-          "nombre_arrosages": 37
+          "nombre_arrosages": 37,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 28.85
       },
@@ -689,35 +723,37 @@
           "jours_comptes": 281,
           "jours_sans_culture": 84,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 680.35,
-          "eau_apportee_sans_bassinage_mm": 680.35,
-          "eau_perdue_mm": 208.91,
+          "eau_apportee_mm": 680.28,
+          "eau_apportee_sans_bassinage_mm": 680.28,
+          "eau_perdue_mm": 208.83,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 4,
           "jours_seuil_commun": 10,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 439.9,
-          "ecart_besoin_absolu_mm": 479.91,
+          "ecart_besoin_somme_mm": 439.83,
+          "ecart_besoin_absolu_mm": 479.79,
           "jours_avec_arrosage": 203,
-          "nombre_arrosages": 203
+          "nombre_arrosages": 283,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 281,
           "jours_sans_culture": 84,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 680.35,
-          "eau_apportee_sans_bassinage_mm": 680.35,
-          "eau_perdue_mm": 198.69,
+          "eau_apportee_mm": 680.28,
+          "eau_apportee_sans_bassinage_mm": 680.28,
+          "eau_perdue_mm": 193.08,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 24,
-          "jours_seuil_commun": 24,
-          "jours_stress": 1,
+          "jours_seuil_propre": 20,
+          "jours_seuil_commun": 20,
+          "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 346.26,
-          "ecart_besoin_absolu_mm": 406.18,
+          "ecart_besoin_somme_mm": 346.19,
+          "ecart_besoin_absolu_mm": 406.08,
           "jours_avec_arrosage": 203,
-          "nombre_arrosages": 203
+          "nombre_arrosages": 283,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -743,7 +779,8 @@
           "ecart_besoin_somme_mm": 75.9,
           "ecart_besoin_absolu_mm": 96.08,
           "jours_avec_arrosage": 39,
-          "nombre_arrosages": 39
+          "nombre_arrosages": 39,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
@@ -760,7 +797,8 @@
           "ecart_besoin_somme_mm": -28.32,
           "ecart_besoin_absolu_mm": 98.85,
           "jours_avec_arrosage": 39,
-          "nombre_arrosages": 39
+          "nombre_arrosages": 39,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 40.37
       },
@@ -769,35 +807,37 @@
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 634.43,
-          "eau_apportee_sans_bassinage_mm": 634.43,
-          "eau_perdue_mm": 137.94,
+          "eau_apportee_mm": 634.31,
+          "eau_apportee_sans_bassinage_mm": 634.31,
+          "eau_perdue_mm": 137.83,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 4,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 368.36,
-          "ecart_besoin_absolu_mm": 377.6,
+          "ecart_besoin_somme_mm": 368.25,
+          "ecart_besoin_absolu_mm": 377.51,
           "jours_avec_arrosage": 208,
-          "nombre_arrosages": 208
+          "nombre_arrosages": 259,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 365,
           "jours_sans_culture": 0,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 634.43,
-          "eau_apportee_sans_bassinage_mm": 634.43,
-          "eau_perdue_mm": 116.28,
+          "eau_apportee_mm": 634.31,
+          "eau_apportee_sans_bassinage_mm": 634.31,
+          "eau_perdue_mm": 110.95,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 7,
-          "jours_seuil_commun": 7,
+          "jours_seuil_propre": 9,
+          "jours_seuil_commun": 9,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 264.13,
-          "ecart_besoin_absolu_mm": 316.03,
+          "ecart_besoin_somme_mm": 264.02,
+          "ecart_besoin_absolu_mm": 315.99,
           "jours_avec_arrosage": 208,
-          "nombre_arrosages": 208
+          "nombre_arrosages": 259,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -823,7 +863,8 @@
           "ecart_besoin_somme_mm": 56.62,
           "ecart_besoin_absolu_mm": 99.34,
           "jours_avec_arrosage": 35,
-          "nombre_arrosages": 35
+          "nombre_arrosages": 35,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 322,
@@ -840,7 +881,8 @@
           "ecart_besoin_somme_mm": -45.7,
           "ecart_besoin_absolu_mm": 122.44,
           "jours_avec_arrosage": 35,
-          "nombre_arrosages": 35
+          "nombre_arrosages": 35,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 24.11
       },
@@ -849,35 +891,37 @@
           "jours_comptes": 322,
           "jours_sans_culture": 43,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 598.43,
-          "eau_apportee_sans_bassinage_mm": 598.43,
-          "eau_perdue_mm": 142.56,
+          "eau_apportee_mm": 598.34,
+          "eau_apportee_sans_bassinage_mm": 598.34,
+          "eau_perdue_mm": 142.46,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 4,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 364.73,
-          "ecart_besoin_absolu_mm": 394.85,
+          "ecart_besoin_somme_mm": 364.64,
+          "ecart_besoin_absolu_mm": 394.73,
           "jours_avec_arrosage": 207,
-          "nombre_arrosages": 207
+          "nombre_arrosages": 246,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 322,
           "jours_sans_culture": 43,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 598.43,
-          "eau_apportee_sans_bassinage_mm": 598.43,
-          "eau_perdue_mm": 117.33,
+          "eau_apportee_mm": 598.34,
+          "eau_apportee_sans_bassinage_mm": 598.34,
+          "eau_perdue_mm": 113.07,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 3,
-          "jours_seuil_commun": 3,
+          "jours_seuil_propre": 5,
+          "jours_seuil_commun": 5,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 262.42,
-          "ecart_besoin_absolu_mm": 332.14,
+          "ecart_besoin_somme_mm": 262.33,
+          "ecart_besoin_absolu_mm": 332.02,
           "jours_avec_arrosage": 207,
-          "nombre_arrosages": 207
+          "nombre_arrosages": 246,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -903,7 +947,8 @@
           "ecart_besoin_somme_mm": 76.6,
           "ecart_besoin_absolu_mm": 107.62,
           "jours_avec_arrosage": 33,
-          "nombre_arrosages": 33
+          "nombre_arrosages": 33,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 287,
@@ -920,7 +965,8 @@
           "ecart_besoin_somme_mm": -18.91,
           "ecart_besoin_absolu_mm": 114.41,
           "jours_avec_arrosage": 33,
-          "nombre_arrosages": 33
+          "nombre_arrosages": 33,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 28.06
       },
@@ -929,35 +975,37 @@
           "jours_comptes": 287,
           "jours_sans_culture": 78,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 608.51,
-          "eau_apportee_sans_bassinage_mm": 608.51,
-          "eau_perdue_mm": 163.7,
+          "eau_apportee_mm": 608.47,
+          "eau_apportee_sans_bassinage_mm": 608.47,
+          "eau_perdue_mm": 163.65,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 1,
           "jours_seuil_commun": 13,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 384.01,
-          "ecart_besoin_absolu_mm": 408.44,
+          "ecart_besoin_somme_mm": 383.98,
+          "ecart_besoin_absolu_mm": 408.38,
           "jours_avec_arrosage": 200,
-          "nombre_arrosages": 200
+          "nombre_arrosages": 262,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 287,
           "jours_sans_culture": 78,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 608.51,
-          "eau_apportee_sans_bassinage_mm": 608.51,
-          "eau_perdue_mm": 147.28,
+          "eau_apportee_mm": 608.47,
+          "eau_apportee_sans_bassinage_mm": 608.47,
+          "eau_perdue_mm": 143.26,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 13,
           "jours_seuil_commun": 13,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 288.5,
-          "ecart_besoin_absolu_mm": 332.8,
+          "ecart_besoin_somme_mm": 288.47,
+          "ecart_besoin_absolu_mm": 332.78,
           "jours_avec_arrosage": 200,
-          "nombre_arrosages": 200
+          "nombre_arrosages": 262,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -983,7 +1031,8 @@
           "ecart_besoin_somme_mm": 18.39,
           "ecart_besoin_absolu_mm": 67.24,
           "jours_avec_arrosage": 23,
-          "nombre_arrosages": 23
+          "nombre_arrosages": 23,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 273,
@@ -1000,7 +1049,8 @@
           "ecart_besoin_somme_mm": -64.24,
           "ecart_besoin_absolu_mm": 117.41,
           "jours_avec_arrosage": 23,
-          "nombre_arrosages": 23
+          "nombre_arrosages": 23,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 11.88
       },
@@ -1009,35 +1059,37 @@
           "jours_comptes": 273,
           "jours_sans_culture": 92,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 470.54,
-          "eau_apportee_sans_bassinage_mm": 470.54,
+          "eau_apportee_mm": 470.56,
+          "eau_apportee_sans_bassinage_mm": 470.56,
           "eau_perdue_mm": 122.36,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 5,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 288.11,
-          "ecart_besoin_absolu_mm": 320.2,
+          "ecart_besoin_somme_mm": 288.13,
+          "ecart_besoin_absolu_mm": 320.18,
           "jours_avec_arrosage": 194,
-          "nombre_arrosages": 194
+          "nombre_arrosages": 213,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 273,
           "jours_sans_culture": 92,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 470.54,
-          "eau_apportee_sans_bassinage_mm": 470.54,
-          "eau_perdue_mm": 93.99,
+          "eau_apportee_mm": 470.56,
+          "eau_apportee_sans_bassinage_mm": 470.56,
+          "eau_perdue_mm": 90.81,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 1,
           "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 205.48,
-          "ecart_besoin_absolu_mm": 272.65,
+          "ecart_besoin_somme_mm": 205.5,
+          "ecart_besoin_absolu_mm": 272.64,
           "jours_avec_arrosage": 194,
-          "nombre_arrosages": 194
+          "nombre_arrosages": 213,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -1063,7 +1115,8 @@
           "ecart_besoin_somme_mm": 76.57,
           "ecart_besoin_absolu_mm": 121.09,
           "jours_avec_arrosage": 39,
-          "nombre_arrosages": 39
+          "nombre_arrosages": 39,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 308,
@@ -1080,7 +1133,8 @@
           "ecart_besoin_somme_mm": -22.22,
           "ecart_besoin_absolu_mm": 120.99,
           "jours_avec_arrosage": 39,
-          "nombre_arrosages": 39
+          "nombre_arrosages": 39,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 36.07
       },
@@ -1089,35 +1143,37 @@
           "jours_comptes": 308,
           "jours_sans_culture": 57,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 746.53,
-          "eau_apportee_sans_bassinage_mm": 746.53,
-          "eau_perdue_mm": 255.39,
+          "eau_apportee_mm": 746.41,
+          "eau_apportee_sans_bassinage_mm": 746.41,
+          "eau_perdue_mm": 255.29,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 2,
           "jours_seuil_commun": 3,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 496.22,
-          "ecart_besoin_absolu_mm": 531.69,
+          "ecart_besoin_somme_mm": 496.1,
+          "ecart_besoin_absolu_mm": 531.55,
           "jours_avec_arrosage": 207,
-          "nombre_arrosages": 207
+          "nombre_arrosages": 312,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 308,
           "jours_sans_culture": 57,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 746.53,
-          "eau_apportee_sans_bassinage_mm": 746.53,
-          "eau_perdue_mm": 244.2,
+          "eau_apportee_mm": 746.41,
+          "eau_apportee_sans_bassinage_mm": 746.41,
+          "eau_perdue_mm": 235.55,
           "jours_eau_perdue_inconnue": 0,
-          "jours_seuil_propre": 33,
-          "jours_seuil_commun": 33,
+          "jours_seuil_propre": 24,
+          "jours_seuil_commun": 24,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 397.43,
-          "ecart_besoin_absolu_mm": 454.33,
+          "ecart_besoin_somme_mm": 397.31,
+          "ecart_besoin_absolu_mm": 454.22,
           "jours_avec_arrosage": 207,
-          "nombre_arrosages": 207
+          "nombre_arrosages": 312,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -1143,7 +1199,8 @@
           "ecart_besoin_somme_mm": 37.01,
           "ecart_besoin_absolu_mm": 72.33,
           "jours_avec_arrosage": 31,
-          "nombre_arrosages": 31
+          "nombre_arrosages": 31,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 322,
@@ -1160,7 +1217,8 @@
           "ecart_besoin_somme_mm": -59.99,
           "ecart_besoin_absolu_mm": 103.06,
           "jours_avec_arrosage": 31,
-          "nombre_arrosages": 31
+          "nombre_arrosages": 31,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 15.46
       },
@@ -1169,35 +1227,37 @@
           "jours_comptes": 322,
           "jours_sans_culture": 43,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 616.58,
-          "eau_apportee_sans_bassinage_mm": 616.58,
-          "eau_perdue_mm": 174.03,
+          "eau_apportee_mm": 616.53,
+          "eau_apportee_sans_bassinage_mm": 616.53,
+          "eau_perdue_mm": 174,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 1,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 390.45,
-          "ecart_besoin_absolu_mm": 422.02,
+          "ecart_besoin_somme_mm": 390.41,
+          "ecart_besoin_absolu_mm": 421.99,
           "jours_avec_arrosage": 205,
-          "nombre_arrosages": 205
+          "nombre_arrosages": 235,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 322,
           "jours_sans_culture": 43,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 616.58,
-          "eau_apportee_sans_bassinage_mm": 616.58,
-          "eau_perdue_mm": 145.95,
+          "eau_apportee_mm": 616.53,
+          "eau_apportee_sans_bassinage_mm": 616.53,
+          "eau_perdue_mm": 142.1,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 0,
           "jours_seuil_commun": 0,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 293.46,
-          "ecart_besoin_absolu_mm": 350.79,
+          "ecart_besoin_somme_mm": 293.42,
+          "ecart_besoin_absolu_mm": 350.75,
           "jours_avec_arrosage": 205,
-          "nombre_arrosages": 205
+          "nombre_arrosages": 235,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -1223,7 +1283,8 @@
           "ecart_besoin_somme_mm": 33.77,
           "ecart_besoin_absolu_mm": 97.09,
           "jours_avec_arrosage": 21,
-          "nombre_arrosages": 21
+          "nombre_arrosages": 21,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 197,
@@ -1240,7 +1301,8 @@
           "ecart_besoin_somme_mm": -48.89,
           "ecart_besoin_absolu_mm": 125.02,
           "jours_avec_arrosage": 21,
-          "nombre_arrosages": 21
+          "nombre_arrosages": 21,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": 28.38
       },
@@ -1249,35 +1311,37 @@
           "jours_comptes": 197,
           "jours_sans_culture": 168,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 549.95,
-          "eau_apportee_sans_bassinage_mm": 549.95,
-          "eau_perdue_mm": 131.69,
+          "eau_apportee_mm": 549.99,
+          "eau_apportee_sans_bassinage_mm": 549.99,
+          "eau_perdue_mm": 131.68,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 1,
           "jours_seuil_commun": 3,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 327.64,
-          "ecart_besoin_absolu_mm": 343.42,
+          "ecart_besoin_somme_mm": 327.68,
+          "ecart_besoin_absolu_mm": 343.47,
           "jours_avec_arrosage": 238,
-          "nombre_arrosages": 238
+          "nombre_arrosages": 273,
+          "nombre_bassinages": 0
         },
         "juge_tlaloc": {
           "jours_comptes": 197,
           "jours_sans_culture": 168,
           "jours_etat_inconnu": 0,
-          "eau_apportee_mm": 549.95,
-          "eau_apportee_sans_bassinage_mm": 549.95,
-          "eau_perdue_mm": 111.39,
+          "eau_apportee_mm": 549.99,
+          "eau_apportee_sans_bassinage_mm": 549.99,
+          "eau_perdue_mm": 107.62,
           "jours_eau_perdue_inconnue": 0,
           "jours_seuil_propre": 3,
           "jours_seuil_commun": 3,
           "jours_stress": 0,
           "jours_reserve_vide": 0,
-          "ecart_besoin_somme_mm": 244.97,
-          "ecart_besoin_absolu_mm": 279.52,
+          "ecart_besoin_somme_mm": 245.01,
+          "ecart_besoin_absolu_mm": 279.55,
           "jours_avec_arrosage": 238,
-          "nombre_arrosages": 238
+          "nombre_arrosages": 273,
+          "nombre_bassinages": 0
         },
         "eau_non_placee_mm": null
       }
@@ -1315,7 +1379,8 @@
             "parcelles": 1
           }
         },
-        "nombre_arrosages": 715
+        "nombre_arrosages": 715,
+        "nombre_bassinages": 0
       },
       "juge_tlaloc": {
         "surface_m2": 3635,
@@ -1344,18 +1409,19 @@
             "parcelles": 7
           }
         },
-        "nombre_arrosages": 715
+        "nombre_arrosages": 715,
+        "nombre_bassinages": 0
       }
     },
     "tlaloc": {
       "juge_otf": {
         "surface_m2": 3635,
         "mm": {
-          "eau_apportee_mm": 722.99,
-          "eau_apportee_sans_bassinage_mm": 637.19,
-          "eau_perdue_mm": 186.58,
-          "ecart_besoin_somme_mm": 339.42,
-          "ecart_besoin_absolu_mm": 384.17
+          "eau_apportee_mm": 722.82,
+          "eau_apportee_sans_bassinage_mm": 637.33,
+          "eau_perdue_mm": 186.66,
+          "ecart_besoin_somme_mm": 339.51,
+          "ecart_besoin_absolu_mm": 384.13
         },
         "jours": {
           "jours_seuil_propre": {
@@ -1363,8 +1429,8 @@
             "parcelles": 5
           },
           "jours_seuil_commun": {
-            "moyenne": 5.15,
-            "parcelles": 15
+            "moyenne": 5.01,
+            "parcelles": 14
           },
           "jours_stress": {
             "moyenne": 0,
@@ -1375,36 +1441,38 @@
             "parcelles": 0
           }
         },
-        "nombre_arrosages": 5328
+        "nombre_arrosages": 11894,
+        "nombre_bassinages": 7635
       },
       "juge_tlaloc": {
         "surface_m2": 3635,
         "mm": {
-          "eau_apportee_mm": 722.99,
-          "eau_apportee_sans_bassinage_mm": 637.19,
-          "eau_perdue_mm": 149.57,
-          "ecart_besoin_somme_mm": 248.22,
-          "ecart_besoin_absolu_mm": 335.37
+          "eau_apportee_mm": 722.82,
+          "eau_apportee_sans_bassinage_mm": 637.33,
+          "eau_perdue_mm": 169.36,
+          "ecart_besoin_somme_mm": 272.21,
+          "ecart_besoin_absolu_mm": 336.86
         },
         "jours": {
           "jours_seuil_propre": {
-            "moyenne": 21.11,
+            "moyenne": 6.72,
             "parcelles": 13
           },
           "jours_seuil_commun": {
-            "moyenne": 21.11,
+            "moyenne": 6.72,
             "parcelles": 13
           },
           "jours_stress": {
-            "moyenne": 3.66,
-            "parcelles": 2
+            "moyenne": 0,
+            "parcelles": 0
           },
           "jours_reserve_vide": {
             "moyenne": 0,
             "parcelles": 0
           }
         },
-        "nombre_arrosages": 5328
+        "nombre_arrosages": 11894,
+        "nombre_bassinages": 7635
       }
     }
   }

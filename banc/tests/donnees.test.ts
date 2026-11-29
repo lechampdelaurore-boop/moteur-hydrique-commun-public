@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { fenetreMeteo, jourSuivant, joursEntre, estDate } from '../src/dates.ts';
 import { assembler, ecrireCsv, extraire, lireCsv, lireJournalier } from '../src/meteo.ts';
 import { lireTableKc } from '../src/kc.ts';
-import { lirePlanTlaloc } from '../src/plan-tlaloc.ts';
+import { COLONNES_ARROSAGES, lireArrosagesTlaloc, lirePlanTlaloc, verifierPassages } from '../src/plan-tlaloc.ts';
+import { JEU_TLALOC } from '../../src/moteur.ts';
 import { analyserCouverture, bornesCouverture } from '../src/couverture.ts';
 import { urlPrevisionsPrecedentes, urlReanalyse, variablesPrevisions } from '../src/open-meteo.ts';
 
@@ -94,6 +95,48 @@ test('plan de Tlaloc : l\'exemple de Nicolas se lit, les incohérences sont refu
   assert.throws(() => lirePlanTlaloc(`${ENTETE}\n2023-07-01,pa1,1,2,1,0,0,0,,,\n`), /dépasse/);
   assert.throws(() => lirePlanTlaloc(`${ENTETE}\n2023-07-01,pa1,0,0,0,0,0,0,,,\n2023-07-01,pa1,0,0,0,0,0,0,,,\n`), /en double/);
   assert.throws(() => lirePlanTlaloc(`${ENTETE}\n2023-07-01,pa1,-1,0,0,0,0,-1,,,\n`), /mm illisible/);
+});
+
+test('arrosages un par un de Tlaloc : lus, vérifiés contre le plan, les incohérences refusées', () => {
+  const E = COLONNES_ARROSAGES.join(',');
+  const [p] = lireArrosagesTlaloc(`${E}\r\n2019-01-01,pa1,v2,11:00,11:03,0.171,0.043,bassinage\r\n`);
+  assert.deepEqual(p, { date: '2019-01-01', parcelle: 'pa1', vanne: 'v2', debut: '11:00', fin: '11:03', mm: 0.171, mm_sol: 0.043, origine: 'bassinage' });
+  assert.throws(() => lireArrosagesTlaloc('date,parcelle,mm\n'), /en-tête/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11:00,11:00,1,1,fond\n`), /pas après le début/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,23:50,00:10,1,1,fond\n`), /pas après le début/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11h,11:03,1,1,fond\n`), /début illisible/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11:00,24:00,1,1,fond\n`), /fin illisible/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11:00,11:03,1,1,pluie\n`), /origine inconnue/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11:00,11:03,1,2,fond\n`), /dépasse/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,,11:00,11:03,1,1,fond\n`), /vanne vide/);
+  assert.throws(() => lireArrosagesTlaloc(`${E}\n2019-01-01,pa1,v2,11:00,11:03,-1,0,fond\n`), /mm illisible/);
+
+  const plan = lirePlanTlaloc(`${ENTETE}\n2019-01-01,pa1,2.34,2.21,2,0,0.34,0,,,\n2019-01-02,pa1,0,0,0,0,0,0,,,\n`);
+  const deux = [
+    { date: '2019-01-01', parcelle: 'pa1', vanne: 'v1', debut: '04:00', fin: '04:15', mm: 2, mm_sol: 2, origine: 'fond' as const },
+    { date: '2019-01-01', parcelle: 'pa1', vanne: 'v2', debut: '11:00', fin: '11:03', mm: 0.171, mm_sol: 0.043, origine: 'bassinage' as const },
+    { date: '2019-01-01', parcelle: 'pa1', vanne: 'v2', debut: '12:00', fin: '12:35', mm: 0.171, mm_sol: 0.171, origine: 'bassinage' as const },
+  ];
+  verifierPassages(deux, plan);
+  assert.throws(() => verifierPassages(deux.slice(1), plan), /2019-01-01 pa1 : les passages font mm = 0\.342, le plan 2\.34/);
+  assert.throws(() => verifierPassages(deux.map((x) => ({ ...x, origine: 'fond' as const })), plan), /mm_fond/);
+  assert.throws(() => verifierPassages([...deux, { ...deux[0], parcelle: 'pa9' }], plan), /hors du plan : 2019-01-01 pa9/);
+});
+
+test('arrosages des 3 années : ils redonnent le plan, et la part au sol des bassinages est la règle du jeu Tlaloc (MC-34)', () => {
+  for (const annee of [2009, 2013, 2019]) {
+    const lire = (f: string) => readFileSync(new URL(`../demo/${annee}/${f}`, import.meta.url), 'utf8');
+    const passages = lireArrosagesTlaloc(lire(`plan-tlaloc-${annee}-arrosages.csv`));
+    verifierPassages(passages, lirePlanTlaloc(lire(`plan-tlaloc-${annee}.csv`)));
+    const { duree_max_s, part_comptee } = JEU_TLALOC.bassinage;
+    const minutes = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
+    for (const p of passages) {
+      const duree_s = (minutes(p.fin) - minutes(p.debut)) * 60;
+      const auSol = p.origine === 'bassinage' && duree_s <= duree_max_s ? p.mm * part_comptee : p.mm;
+      // mm et mm_sol sont arrondis au millième dans le fichier.
+      assert.ok(Math.abs(auSol - p.mm_sol) <= 0.0005 + 1e-9, `${annee}, ${p.date} ${p.parcelle} ${p.debut} : ${auSol} contre ${p.mm_sol}`);
+    }
+  }
 });
 
 test('couverture de l\'archive des prévisions', () => {
