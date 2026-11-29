@@ -192,6 +192,10 @@ export function lireSansCreneau(json: unknown, annee: number): SansCreneau[] {
       if (typeof mm !== 'number' || !Number.isFinite(mm) || mm < 0) throw new Error(`${date} : eau sans créneau illisible pour ${parcelle}`);
       sortie.push({ date, parcelle, mm });
     }
+    // Le total du jour est la somme simple des parcelles, sans pondération par la surface (Nicolas, PR n° 21) ; chaque valeur
+    // est arrondie au centième de son côté, d'où l'écart admis de 0,005 mm par parcelle, plus 0,005 mm pour le total.
+    const somme = entrees.reduce((s, [, mm]) => s + (mm as number), 0);
+    if (Math.abs(somme - total) > 0.005 * (entrees.length + 1) + 1e-9) throw new Error(`${date} : les parcelles font ${somme.toFixed(2)} mm d'eau sans créneau, le total du jour ${total} mm`);
   }
   return sortie;
 }

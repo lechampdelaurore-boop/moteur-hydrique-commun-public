@@ -153,6 +153,12 @@ test('eau sans créneau de Tlaloc : lue par parcelle dans le JSON du plan, les i
   assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_mm: 1 })]), 2019), /ne se correspondent pas/);
   assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_par_parcelle: { pa1: 1 } })]), 2019), /ne se correspondent pas/);
   assert.throws(() => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_mm: 1, sans_creneau_par_parcelle: { pa1: -1 } })]), 2019), /illisible pour pa1/);
+  // Le total du jour est la somme des parcelles, à l'arrondi près (0,005 mm par parcelle et pour le total).
+  const somme = (total: number) => lireSansCreneau(plan([jour('2019-06-23', { sans_creneau_mm: total, sans_creneau_par_parcelle: { pa1: 1.11, pj4: 2.22 } })]), 2019);
+  assert.equal(somme(3.34).length, 2); // 3,33 à 0,01 près : dans la tolérance de 0,015 mm
+  assert.equal(somme(3.345).length, 2);
+  assert.throws(() => somme(3.35), /les parcelles font 3\.33 mm d'eau sans créneau, le total du jour 3\.35 mm/);
+  assert.throws(() => somme(1.78), /le total du jour 1\.78 mm/);
 });
 
 test('eau sans créneau des 3 années : 0 en 2009 et 2013, 1,78 mm sur pj4 le 23 juin 2019 (LISEZMOI de la démo)', () => {
