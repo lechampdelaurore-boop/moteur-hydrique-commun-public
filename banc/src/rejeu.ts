@@ -64,6 +64,21 @@ function jourParis(instant: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: FUSEAU, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(instant));
 }
 
+/**
+ * La passe 2 d'une année (contrat, § 6) : possible seulement si l'archive des prévisions d'Open-Meteo couvre l'année
+ * (`banc/donnees/couverture-previsions.json`) ; sinon omise, et le rapport le dit. Une année absente du sondage compte
+ * comme non couverte (règle du sondage, PR 1).
+ */
+export type Passe2 = { possible: boolean; raison: string };
+export type CouverturePrevisions = { sonde_le: string; annees: readonly { annee: number; couverte: boolean; modele?: string | null }[] };
+
+export function etatPasse2(annee: number, c: CouverturePrevisions): Passe2 {
+  const a = c.annees.find((x) => x.annee === annee);
+  if (a?.couverte) return { possible: true, raison: `l'archive des prévisions couvre ${annee} (modèle ${a.modele ?? 'inconnu'}, sondage du ${c.sonde_le})` };
+  if (a) return { possible: false, raison: `l'archive des prévisions d'Open-Meteo ne couvre pas ${annee} (sondage du ${c.sonde_le})` };
+  return { possible: false, raison: `${annee} n'est pas dans l'archive des prévisions d'Open-Meteo : le sondage du ${c.sonde_le} n'a trouvé l'archive complète que pour ${c.annees.filter((x) => x.couverte).map((x) => x.annee).join(', ') || 'aucune année'}, et les années plus anciennes comptent comme non couvertes` };
+}
+
 export type EntreeRejeu = {
   annee: number;
   parcelles: readonly ParcelleBanc[];
@@ -78,6 +93,8 @@ export type EntreeRejeu = {
   tableSol: TableSol;
   materiels: ReadonlyMap<string, MaterielOtf>;
   module: ModuleOtf;
+  /** L'état de la passe 2 de l'année (`etatPasse2`) : la passe 2 n'est pas codée, une année couverte arrête le rejeu. */
+  passe2: Passe2;
   /** Parcelles dont le sol du juge est publié jour par jour (RU, RAW, manque, eau) dans le JSON du rapport. */
   detail?: readonly string[];
 };
@@ -104,6 +121,8 @@ export type ParcelleRejouee = { id: string; serre: boolean; surface_m2: number; 
 export type RapportAnnee = {
   annee: number;
   module_otf_commit: string | null;
+  /** La passe 2 de l'année (§ 6) : omise si l'archive des prévisions ne couvre pas l'année. */
+  passe_2: Passe2;
   parcelles: ParcelleRejouee[];
   /** Parcelles sorties des indicateurs de la ferme (sans débit chez Tlaloc), rapportées à part. */
   hors_comparaison: string[];
@@ -143,6 +162,7 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
     if (!avecPlan.has(p.id)) throw new Error(`${p.id} : absente du plan de Tlaloc`);
   }
   verifierPassages(e.passagesTlaloc, e.planTlaloc);
+  if (e.passe2.possible) throw new Error(`${e.annee} : passe 2 possible (${e.passe2.raison}), mais elle n'est pas codée : à décider avant de rejouer`);
   const ids = new Set(e.parcelles.map((p) => p.id));
   for (const x of e.sansCreneauTlaloc) if (!ids.has(x.parcelle)) throw new Error(`${x.date} : eau sans créneau pour une parcelle inconnue (${x.parcelle})`);
 
@@ -190,7 +210,7 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
   const surface = comparees.reduce((s, p) => s + p.surface_m2, 0);
   const nonPlaceeFerme = (cote: Cote) => auCentieme(comparees.reduce((s, p) => s + p[cote].eau_non_placee_mm * p.surface_m2, 0) / surface);
   const ferme = (cote: Cote) => Object.fromEntries(JUGES.map(({ cle }) => [cle, indicateursFerme(parcelles.filter((p) => !p.sans_debit).map((p) => ({ surface_m2: p.surface_m2, ind: p[cote][cle] })))])) as Record<Juge, IndicateursFerme>;
-  return { annee: e.annee, module_otf_commit: e.module.commit, parcelles, hors_comparaison: parcelles.filter((p) => p.sans_debit).map((p) => p.id), ...(e.detail ? { detail: detailParcelles } : {}), ferme: { otf: ferme('otf'), tlaloc: ferme('tlaloc') }, eau_non_placee_ferme_mm: { otf: nonPlaceeFerme('otf'), tlaloc: nonPlaceeFerme('tlaloc') } };
+  return { annee: e.annee, module_otf_commit: e.module.commit, passe_2: e.passe2, parcelles, hors_comparaison: parcelles.filter((p) => p.sans_debit).map((p) => p.id), ...(e.detail ? { detail: detailParcelles } : {}), ferme: { otf: ferme('otf'), tlaloc: ferme('tlaloc') }, eau_non_placee_ferme_mm: { otf: nonPlaceeFerme('otf'), tlaloc: nonPlaceeFerme('tlaloc') } };
 }
 
 /** Tolérance du § 7 : 1 % de l'eau totale de la saison (moyenne des deux côtés). */
@@ -200,7 +220,7 @@ const nombre = (x: number) => x.toLocaleString('fr-FR', { minimumFractionDigits:
 
 /** Le rapport d'une année, en Markdown : la ferme pour chaque juge, puis l'eau parcelle par parcelle. */
 export function rapportAnnee(r: RapportAnnee): string {
-  const l: string[] = [`# Banc d'essai, passe 1 : ${r.annee}`, '', `Module OTF au commit \`${r.module_otf_commit ?? 'inconnu'}\`. Contrat : \`docs/contrat-banc-essai.md\`, § 7 bis et § 7 ter. Aucun gagnant n'est désigné (D-065).`, ''];
+  const l: string[] = [`# Banc d'essai, passe 1 : ${r.annee}`, '', `Module OTF au commit \`${r.module_otf_commit ?? 'inconnu'}\`. Contrat : \`docs/contrat-banc-essai.md\`, § 7 bis et § 7 ter. Aucun gagnant n'est désigné (D-065).`, '', `**Passe 2 (prévisions archivées) : ${r.passe_2.possible ? 'possible' : 'omise'}** : ${r.passe_2.raison} (contrat, § 6). Ce rapport est celui de la passe 1, avec des prévisions parfaites (la météo réalisée).`, ''];
   for (const { cle, jeu } of JUGES) {
     const o = r.ferme.otf[cle];
     const t = r.ferme.tlaloc[cle];

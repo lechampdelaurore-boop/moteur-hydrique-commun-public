@@ -2,6 +2,8 @@
 
 Module OTF au commit `4b8b33b1875aa8a77c15ba8b6c9232fcc980f0f4`. Contrat : `docs/contrat-banc-essai.md`, § 7 bis et § 7 ter. Aucun gagnant n'est désigné (D-065).
 
+**Passe 2 (prévisions archivées) : omise** : 2019 n'est pas dans l'archive des prévisions d'Open-Meteo : le sondage du 2026-11-24 n'a trouvé l'archive complète que pour 2025, et les années plus anciennes comptent comme non couvertes (contrat, § 6). Ce rapport est celui de la passe 1, avec des prévisions parfaites (la météo réalisée).
+
 ## Ferme, juge OTF
 
 Surface : 3 635 m² ; mm pondérés par la surface, jours en moyenne pondérée (parcelles touchées).

@@ -1,6 +1,10 @@
 {
   "annee": 2019,
   "module_otf_commit": "4b8b33b1875aa8a77c15ba8b6c9232fcc980f0f4",
+  "passe_2": {
+    "possible": false,
+    "raison": "2019 n'est pas dans l'archive des prévisions d'Open-Meteo : le sondage du 2026-11-24 n'a trouvé l'archive complète que pour 2025, et les années plus anciennes comptent comme non couvertes"
+  },
   "parcelles": [
     {
       "id": "pa1",

@@ -14,13 +14,26 @@ import { juger, pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
 import type { LignePlan, PassagePlan } from '../src/plan-tlaloc.ts';
-import { arrosagesTlaloc, instantParis, rapportAnnee, rattrapageDuLundi, rejouerAnnee } from '../src/rejeu.ts';
+import { arrosagesTlaloc, etatPasse2, instantParis, rapportAnnee, rattrapageDuLundi, rejouerAnnee } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = process.env.MODULE_OTF ?? path.resolve(ICI, '../../../module-irrigation-otf-public');
 const ABSENT = !existsSync(path.join(RACINE, 'lib/domain/planning/engine.ts'));
 const lire = (f: string) => readFileSync(path.join(ICI, '..', f), 'utf8');
+
+const OMISE = { possible: false, raison: 'essai' };
+
+test('passe 2 : possible si l\'archive couvre l\'année, sinon omise avec sa raison (§ 6)', () => {
+  const c = { sonde_le: '2026-11-24', annees: [{ annee: 2025, couverte: true, modele: 'best_match' }, { annee: 2024, couverte: false }] };
+  assert.deepEqual(etatPasse2(2025, c), { possible: true, raison: 'l\'archive des prévisions couvre 2025 (modèle best_match, sondage du 2026-11-24)' });
+  assert.deepEqual(etatPasse2(2024, c), { possible: false, raison: 'l\'archive des prévisions d\'Open-Meteo ne couvre pas 2024 (sondage du 2026-11-24)' });
+  assert.equal(etatPasse2(2019, c).possible, false);
+  assert.match(etatPasse2(2019, c).raison, /^2019 n'est pas dans l'archive .* que pour 2025, et les années plus anciennes comptent comme non couvertes$/);
+  // Les 3 années retenues : aucune n'est couverte (sondage rangé du 24/11).
+  const range = JSON.parse(lire('donnees/couverture-previsions.json'));
+  for (const annee of [2009, 2013, 2019]) assert.equal(etatPasse2(annee, range).possible, false);
+});
 
 test('heure de Paris en instant', () => {
   assert.equal(instantParis('2019-07-01', '06:00'), '2019-07-01T04:00:00.000Z'); // heure d'été
@@ -118,7 +131,7 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   const materiels = new Map<string, MaterielOtf>([['pa1', { kind: 'drip', debit_mm_h: 5 }], ['pa2', { kind: 'sprinkler', debit_mm_h: 8 }]]);
   const r = rejouerAnnee({
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [],
+    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [], passe2: OMISE,
     module: await chargerModuleOtf(RACINE),
   });
 
@@ -145,11 +158,11 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.deepEqual(r.hors_comparaison, []);
   // Les passages doivent redonner le plan jour par jour.
   const module = await chargerModuleOtf(RACINE);
-  assert.throws(() => rejouerAnnee({ annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels, module, sansCreneauTlaloc: [], passagesTlaloc: passagesDu(planTlaloc).slice(1) }), /2019-01-01 pa1 : les passages font mm = 0\.000, le plan 3/);
+  assert.throws(() => rejouerAnnee({ annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels, module, sansCreneauTlaloc: [], passe2: OMISE, passagesTlaloc: passagesDu(planTlaloc).slice(1) }), /2019-01-01 pa1 : les passages font mm = 0\.000, le plan 3/);
   // Rattrapage du lundi (§ 7 ter) : sans culture en place, rien à rattraper ; sous serre sans eau, la tomate a un manque à rattraper.
   const entree = {
     annee: 2019, parcelles, planTlaloc, meteo, heures, tableKc, tableSol, materiels,
-    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [],
+    passagesTlaloc: passagesDu(planTlaloc), sansCreneauTlaloc: [], passe2: OMISE,
     module: await chargerModuleOtf(RACINE),
   };
   assert.equal(rattrapageDuLundi(entree, 'pa1', '2019-03-04', []), 0);
@@ -163,6 +176,7 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
     annee: 2019, parcelles: parcelles.map((p) => ({ ...p, sans_debit: p.id === 'pa2' })), planTlaloc, meteo, heures, tableKc, tableSol, materiels,
     detail: ['pa1'],
     passagesTlaloc: passagesDu(planTlaloc),
+    passe2: OMISE,
     sansCreneauTlaloc: [{ date: '2019-06-23', parcelle: 'pa1', mm: 1.5 }, { date: '2019-07-01', parcelle: 'pa1', mm: 0.5 }, { date: '2019-07-01', parcelle: 'pa2', mm: 4 }],
     module: await chargerModuleOtf(RACINE),
   });
@@ -192,6 +206,10 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.match(rapportAnnee(r2), /\| pa2 \(hors comparaison\) \| 100 \|/);
   const md = rapportAnnee(r);
   assert.match(md, /^# Banc d'essai, passe 1 : 2019/);
+  assert.match(md, /\*\*Passe 2 \(prévisions archivées\) : omise\*\* : essai \(contrat, § 6\)/);
+  assert.deepEqual(r.passe_2, OMISE);
+  // La passe 2 n'est pas codée : une année couverte arrête le rejeu au lieu d'être dite omise.
+  assert.throws(() => rejouerAnnee({ ...entree, passe2: { possible: true, raison: 'couverte' } }), /passe 2 possible \(couverte\), mais elle n'est pas codée/);
   assert.match(md, /## Ferme, juge OTF/);
   assert.match(md, /## Ferme, juge Tlaloc/);
   assert.match(md, /\| pa2 \| 100 \| non \|/);
