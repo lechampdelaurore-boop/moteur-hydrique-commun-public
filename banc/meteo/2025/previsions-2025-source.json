@@ -2,37 +2,13 @@
   "source": "Open-Meteo, Previous Runs API (prévisions archivées)",
   "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
   "lieu_et_parametres": "latitude 45.5, longitude 5.75, timezone=GMT, wind_speed_unit=ms",
-  "modele": "best_match",
-  "modeles_essayes": [
+  "modeles": [
     "meteofrance_seamless",
     "best_match"
   ],
-  "regle_modele": "meteofrance_seamless (le modèle de Tlaloc) si sa pluie et son ET0 sont complètes, sinon best_match.",
-  "essais": {
-    "meteofrance_seamless": {
-      "pluie_et0": {
-        "complete": false,
-        "premier_manque": null,
-        "manques": 0,
-        "erreur": "precipitation_previous_day1 à 2025-06-15T10:00 : valeur négative (-0.1)"
-      }
-    },
-    "best_match": {
-      "pluie_et0": {
-        "complete": true,
-        "premier_manque": null,
-        "manques": 0,
-        "erreur": null
-      },
-      "brutes": {
-        "complete": true,
-        "premier_manque": null,
-        "manques": 0,
-        "erreur": null
-      }
-    }
-  },
-  "variables_brutes": "rangées (t, hr, vent, ray) : complètes pour ce modèle",
+  "regle_modeles": "Comme Tlaloc : chaque case prend meteofrance_seamless et, à l'heure où il est inconnu (absent, ou négatif pour toute grandeur sauf la température : inconnu selon MC-09), best_match. Une colonne où meteofrance_seamless est inconnu sur plus de 10 % des heures prend best_match seul.",
+  "part_meteofrance": "106224 cases sur 212544 (49.98 %)",
+  "variables_brutes": "rangées (t, hr, vent, ray) : complètes après combinaison",
   "colonnes": [
     "heure_utc",
     "date_paris",
@@ -61,6 +37,691 @@
     "vent_j4_ms",
     "ray_j4_wm2"
   ],
+  "par_colonne": {
+    "pluie_j1_mm": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 1,
+      "heures_best_match": 1,
+      "plages_best_match": [
+        [
+          "2025-06-15T10:00",
+          "2025-06-15T10:00"
+        ]
+      ]
+    },
+    "et0_j1_mm": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "pluie_j2_mm": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "et0_j2_mm": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "pluie_j3_mm": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "et0_j3_mm": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "pluie_j4_mm": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "et0_j4_mm": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "t_j1_c": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "hr_j1_pct": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "vent_j1_ms": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "ray_j1_wm2": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "t_j2_c": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "hr_j2_pct": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "vent_j2_ms": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "ray_j2_wm2": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "t_j3_c": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "hr_j3_pct": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 0,
+      "heures_best_match": 0,
+      "plages_best_match": []
+    },
+    "vent_j3_ms": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "ray_j3_wm2": {
+      "source": "meteofrance_seamless puis best_match",
+      "heures_inconnues_meteofrance": 47,
+      "heures_best_match": 47,
+      "plages_best_match": [
+        [
+          "2025-03-24T19:00",
+          "2025-03-24T19:00"
+        ],
+        [
+          "2025-03-26T05:00",
+          "2025-03-26T05:00"
+        ],
+        [
+          "2025-04-02T05:00",
+          "2025-04-02T05:00"
+        ],
+        [
+          "2025-04-03T04:00",
+          "2025-04-03T04:00"
+        ],
+        [
+          "2025-04-10T21:00",
+          "2025-04-10T21:00"
+        ],
+        [
+          "2025-04-11T20:00",
+          "2025-04-11T20:00"
+        ],
+        [
+          "2025-05-04T21:00",
+          "2025-05-04T21:00"
+        ],
+        [
+          "2025-05-06T20:00",
+          "2025-05-06T20:00"
+        ],
+        [
+          "2025-05-13T04:00",
+          "2025-05-13T04:00"
+        ],
+        [
+          "2025-05-14T02:00",
+          "2025-05-14T02:00"
+        ],
+        [
+          "2025-05-19T20:00",
+          "2025-05-19T20:00"
+        ],
+        [
+          "2025-05-23T03:00",
+          "2025-05-23T03:00"
+        ],
+        [
+          "2025-05-24T21:00",
+          "2025-05-24T21:00"
+        ],
+        [
+          "2025-05-27T04:00",
+          "2025-05-27T04:00"
+        ],
+        [
+          "2025-06-03T01:00",
+          "2025-06-03T01:00"
+        ],
+        [
+          "2025-06-03T04:00",
+          "2025-06-03T04:00"
+        ],
+        [
+          "2025-06-04T03:00",
+          "2025-06-04T03:00"
+        ],
+        [
+          "2025-06-06T04:00",
+          "2025-06-06T04:00"
+        ],
+        [
+          "2025-06-09T01:00",
+          "2025-06-09T01:00"
+        ],
+        [
+          "2025-06-15T22:00",
+          "2025-06-15T22:00"
+        ],
+        [
+          "2025-06-16T04:00",
+          "2025-06-16T04:00"
+        ],
+        [
+          "2025-06-19T03:00",
+          "2025-06-19T03:00"
+        ],
+        [
+          "2025-06-21T02:00",
+          "2025-06-21T02:00"
+        ],
+        [
+          "2025-06-21T21:00",
+          "2025-06-21T21:00"
+        ],
+        [
+          "2025-06-22T23:00",
+          "2025-06-22T23:00"
+        ],
+        [
+          "2025-06-27T04:00",
+          "2025-06-27T04:00"
+        ],
+        [
+          "2025-06-28T21:00",
+          "2025-06-28T21:00"
+        ],
+        [
+          "2025-07-06T21:00",
+          "2025-07-06T21:00"
+        ],
+        [
+          "2025-07-07T04:00",
+          "2025-07-07T04:00"
+        ],
+        [
+          "2025-07-08T03:00",
+          "2025-07-08T03:00"
+        ],
+        [
+          "2025-07-13T01:00",
+          "2025-07-13T01:00"
+        ],
+        [
+          "2025-07-13T03:00",
+          "2025-07-13T03:00"
+        ],
+        [
+          "2025-07-19T23:00",
+          "2025-07-19T23:00"
+        ],
+        [
+          "2025-07-25T00:00",
+          "2025-07-25T00:00"
+        ],
+        [
+          "2025-07-27T23:00",
+          "2025-07-27T23:00"
+        ],
+        [
+          "2025-07-28T03:00",
+          "2025-07-28T03:00"
+        ],
+        [
+          "2025-08-08T20:00",
+          "2025-08-08T20:00"
+        ],
+        [
+          "2025-08-10T04:00",
+          "2025-08-10T04:00"
+        ],
+        [
+          "2025-08-17T04:00",
+          "2025-08-17T04:00"
+        ],
+        [
+          "2025-08-18T20:00",
+          "2025-08-18T20:00"
+        ],
+        [
+          "2025-08-22T20:00",
+          "2025-08-22T20:00"
+        ],
+        [
+          "2025-08-22T22:00",
+          "2025-08-22T22:00"
+        ],
+        [
+          "2025-08-23T02:00",
+          "2025-08-23T02:00"
+        ],
+        [
+          "2025-09-02T20:00",
+          "2025-09-02T20:00"
+        ],
+        [
+          "2025-09-04T20:00",
+          "2025-09-04T20:00"
+        ],
+        [
+          "2025-09-11T20:00",
+          "2025-09-11T20:00"
+        ],
+        [
+          "2025-09-22T05:00",
+          "2025-09-22T05:00"
+        ]
+      ]
+    },
+    "t_j4_c": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "hr_j4_pct": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "vent_j4_ms": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    },
+    "ray_j4_wm2": {
+      "source": "best_match seul",
+      "heures_inconnues_meteofrance": 8856,
+      "heures_best_match": 8856,
+      "plages_best_match": [
+        [
+          "2024-12-31T23:00",
+          "2026-01-04T22:00"
+        ]
+      ]
+    }
+  },
+  "valeurs_negatives": {
+    "meteofrance_seamless": [
+      {
+        "heure_utc": "2025-06-15T10:00",
+        "colonne": "pluie_j1_mm",
+        "valeur": -0.1
+      },
+      {
+        "heure_utc": "2025-03-24T19:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-03-26T05:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-04-02T05:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-04-03T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-04-10T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-04-11T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-04T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-06T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-13T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-14T02:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-19T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-23T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-24T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-05-27T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-03T01:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-03T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-04T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-06T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-09T01:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-15T22:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-16T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-19T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-21T02:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-21T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-22T23:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-27T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-06-28T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-06T21:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-07T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-08T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-13T01:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-13T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-19T23:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-25T00:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-27T23:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-07-28T03:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-08T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-10T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-17T04:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-18T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-22T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-22T22:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-08-23T02:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-09-02T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-09-04T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-09-11T20:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      },
+      {
+        "heure_utc": "2025-09-22T05:00",
+        "colonne": "ray_j3_wm2",
+        "valeur": -0.8
+      }
+    ],
+    "best_match": []
+  },
+  "essais": {
+    "meteofrance_seamless": {
+      "pluie_et0": {
+        "complete": false,
+        "valeurs_inconnues": 44281,
+        "dont_negatives": 1,
+        "premiere_inconnue": {
+          "variable": "precipitation_previous_day1",
+          "heure_utc": "2025-06-15T10:00"
+        },
+        "erreur": null
+      },
+      "brutes": {
+        "complete": false,
+        "valeurs_inconnues": 62039,
+        "dont_negatives": 47,
+        "premiere_inconnue": {
+          "variable": "wind_speed_10m_previous_day1",
+          "heure_utc": "2024-12-31T23:00"
+        },
+        "erreur": null
+      }
+    },
+    "best_match": {
+      "pluie_et0": {
+        "complete": true,
+        "valeurs_inconnues": 0,
+        "dont_negatives": 0,
+        "premiere_inconnue": null,
+        "erreur": null
+      },
+      "brutes": {
+        "complete": true,
+        "valeurs_inconnues": 0,
+        "dont_negatives": 0,
+        "premiere_inconnue": null,
+        "erreur": null
+      }
+    }
+  },
   "lecture": "jk = valeur prévue pour cette heure-là par le calcul lancé environ 24 h (j1) à 96 h (j4) plus tôt (Open-Meteo `_previous_day1` à `_previous_day4`). Pour le jour D+k vu le jour D, sommer la colonne jk sur les heures où date_paris = D+k.",
   "unites": {
     "pluie": "mm par heure",
