@@ -20,7 +20,9 @@ jobs:
   meteo:
     name: Météo Open-Meteo et classement des années
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # La réanalyse de 1950 à aujourd'hui prend 30 à 40 min selon la charge d'Open-Meteo (appels espacés,
+    # reprises) ; avec 2025 et ses prévisions en plus, 45 min ne suffisaient plus toujours (run 47150304125).
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
