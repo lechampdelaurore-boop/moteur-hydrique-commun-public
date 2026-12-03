@@ -1,0 +1,82 @@
+{
+  "source": "Open-Meteo, Previous Runs API (prévisions archivées)",
+  "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+  "lieu_et_parametres": "latitude 45.5, longitude 5.75, timezone=GMT, wind_speed_unit=ms",
+  "modele": "best_match",
+  "modeles_essayes": [
+    "meteofrance_seamless",
+    "best_match"
+  ],
+  "regle_modele": "meteofrance_seamless (le modèle de Tlaloc) si sa pluie et son ET0 sont complètes, sinon best_match.",
+  "essais": {
+    "meteofrance_seamless": {
+      "pluie_et0": {
+        "complete": false,
+        "premier_manque": null,
+        "manques": 0,
+        "erreur": "precipitation_previous_day1 à 2025-06-15T10:00 : valeur négative (-0.1)"
+      }
+    },
+    "best_match": {
+      "pluie_et0": {
+        "complete": true,
+        "premier_manque": null,
+        "manques": 0,
+        "erreur": null
+      },
+      "brutes": {
+        "complete": true,
+        "premier_manque": null,
+        "manques": 0,
+        "erreur": null
+      }
+    }
+  },
+  "variables_brutes": "rangées (t, hr, vent, ray) : complètes pour ce modèle",
+  "colonnes": [
+    "heure_utc",
+    "date_paris",
+    "pluie_j1_mm",
+    "et0_j1_mm",
+    "pluie_j2_mm",
+    "et0_j2_mm",
+    "pluie_j3_mm",
+    "et0_j3_mm",
+    "pluie_j4_mm",
+    "et0_j4_mm",
+    "t_j1_c",
+    "hr_j1_pct",
+    "vent_j1_ms",
+    "ray_j1_wm2",
+    "t_j2_c",
+    "hr_j2_pct",
+    "vent_j2_ms",
+    "ray_j2_wm2",
+    "t_j3_c",
+    "hr_j3_pct",
+    "vent_j3_ms",
+    "ray_j3_wm2",
+    "t_j4_c",
+    "hr_j4_pct",
+    "vent_j4_ms",
+    "ray_j4_wm2"
+  ],
+  "lecture": "jk = valeur prévue pour cette heure-là par le calcul lancé environ 24 h (j1) à 96 h (j4) plus tôt (Open-Meteo `_previous_day1` à `_previous_day4`). Pour le jour D+k vu le jour D, sommer la colonne jk sur les heures où date_paris = D+k.",
+  "unites": {
+    "pluie": "mm par heure",
+    "et0": "mm par heure (FAO-56 d'Open-Meteo)",
+    "t": "°C à 2 m",
+    "hr": "% à 2 m",
+    "vent": "m/s à 10 m",
+    "ray": "W/m², rayonnement global moyen de l'heure écoulée"
+  },
+  "case_vide": "valeur inconnue (MC-09), jamais 0",
+  "jours_de_paris": {
+    "debut": "2025-01-01",
+    "fin": "2026-01-04"
+  },
+  "premiere_heure_utc": "2024-12-31T23:00",
+  "derniere_heure_utc": "2026-01-04T22:00",
+  "nombre_heures": 8856,
+  "telecharge_le": "2026-12-03"
+}
