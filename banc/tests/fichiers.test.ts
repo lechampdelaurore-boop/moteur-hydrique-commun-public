@@ -54,7 +54,14 @@ for (const annee of ANNEES_EN_PLUS) {
     const { colonnes, avecBrutes, heures } = lirePrevisions(lire(chemin));
     assert.deepEqual(colonnes, source.colonnes);
     assert.deepEqual(colonnes, colonnesPrevisions(avecBrutes));
-    assert.ok(['meteofrance_seamless', 'best_match'].includes(source.modele));
+    // Chaque colonne dit d'où viennent ses valeurs (règle de Tlaloc, PR n° 24).
+    assert.deepEqual(Object.keys(source.par_colonne), colonnes.slice(2));
+    for (const [colonne, o] of Object.entries(source.par_colonne) as [string, { source: string; heures_best_match: number; plages_best_match: [string, string][] }][]) {
+      assert.ok(['meteofrance_seamless puis best_match', 'best_match seul'].includes(o.source), colonne);
+      const dansPlages = o.plages_best_match.reduce((n, [a, b]) => n + (Date.parse(`${b}:00Z`) - Date.parse(`${a}:00Z`)) / 3_600_000 + 1, 0);
+      assert.equal(dansPlages, o.heures_best_match, colonne);
+      assert.ok(o.heures_best_match <= heures.length, colonne);
+    }
     const { debut, fin } = joursPrevisions(annee);
     assert.deepEqual(source.jours_de_paris, { debut, fin });
     assert.equal(heures[0].date_paris, debut);

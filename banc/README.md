@@ -22,7 +22,7 @@ Contrat : `docs/contrat-banc-essai.md`. Le banc rejoue 3 années entières (une 
 | `rapport/classement-annees.md` et `.json` | Le tableau du classement et les 3 années retenues, avec leurs raisons |
 | `meteo/<année>/meteo-<année>.csv` | Météo de l'année retenue, du 15 octobre d'avant au 12 janvier d'après |
 | `meteo/<année>/open-meteo-<année>.json` | La même, réponse d'Open-Meteo telle quelle, avec la pluie heure par heure |
-| `meteo/2025/` | L'année en plus (hors classement) : les deux mêmes fichiers, plus `previsions-2025.csv` (prévisions archivées J+1 à J+4, une ligne par heure UTC avec le jour de Paris, contrat § 6) et `previsions-2025-source.json` (modèle retenu, essais, colonnes, unités) |
+| `meteo/2025/` | L'année en plus (hors classement) : les deux mêmes fichiers, plus `previsions-2025.csv` (prévisions archivées J+1 à J+4, une ligne par heure UTC avec le jour de Paris, contrat § 6) et `previsions-2025-source.json` (origine de chaque colonne : Météo-France puis `best_match`, valeurs négatives, unités) |
 | `src/` | Lecture et vérification des données ; `classement.ts` porte la règle du classement, commentée en tête |
 | `scripts/` | Les étapes ci-dessous |
 | `tests/` | Règles du classement (valeurs calculées à la main), lecture des données, fichiers rangés recalculés à l'identique |
