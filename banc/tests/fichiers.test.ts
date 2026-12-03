@@ -1,6 +1,7 @@
 // Les fichiers rangés dans banc/ se recalculent à l'identique, sans réseau :
-// le classement depuis la réanalyse journalière, le CSV de chaque année retenue,
-// et les valeurs journalières de la réponse horaire d'Open-Meteo.
+// le classement depuis la réanalyse journalière, le CSV de chaque année retenue
+// et de l'année en plus (2025), et les valeurs journalières de la réponse horaire
+// d'Open-Meteo ; les prévisions archivées de l'année en plus sont complètes.
 // Lancer : node --test --experimental-strip-types banc/tests/fichiers.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,6 +12,8 @@ import { fenetreMeteo } from '../src/dates.ts';
 import { ecrireCsv, extraire, lireCsv, lireJournalier } from '../src/meteo.ts';
 import type { ReponseJournaliere } from '../src/meteo.ts';
 import { rapportClassement } from '../src/rapport.ts';
+import { ANNEES_EN_PLUS, colonnesPrevisions, joursPrevisions, lirePrevisions } from '../src/previsions.ts';
+import { joursEntre } from '../src/dates.ts';
 
 const BANC = new URL('../', import.meta.url);
 const lire = (chemin: string) => readFileSync(new URL(chemin, BANC), 'utf8');
@@ -32,7 +35,7 @@ test('classement et météo des années retenues : recalculés à l\'identique',
   // Toutes les années entières de la réanalyse sont classées (aucune écartée faute de données).
   assert.equal(range.nombre_annees, range.derniere_annee - range.premiere_annee + 1);
 
-  for (const { annee } of Object.values(range.choix)) {
+  for (const annee of [...Object.values(range.choix).map((c) => c.annee), ...ANNEES_EN_PLUS]) {
     const { debut, fin } = fenetreMeteo(annee);
     const csv = lire(`meteo/${annee}/meteo-${annee}.csv`);
     assert.equal(csv, ecrireCsv(extraire(jours, debut, fin), true), `CSV de ${annee}`);
@@ -43,3 +46,25 @@ test('classement et météo des années retenues : recalculés à l\'identique',
     assert.ok(brut.hourly.precipitation.every((x) => typeof x === 'number' && x >= 0), `pluie horaire de ${annee}`);
   }
 });
+
+for (const annee of ANNEES_EN_PLUS) {
+  const chemin = `meteo/${annee}/previsions-${annee}.csv`;
+  test(`prévisions archivées de ${annee} : complètes, une ligne par heure, conformes à leur fichier source`, { skip: existsSync(new URL(chemin, BANC)) ? false : 'prévisions pas encore téléchargées' }, () => {
+    const source = JSON.parse(lire(`meteo/${annee}/previsions-${annee}-source.json`));
+    const { colonnes, avecBrutes, heures } = lirePrevisions(lire(chemin));
+    assert.deepEqual(colonnes, source.colonnes);
+    assert.deepEqual(colonnes, colonnesPrevisions(avecBrutes));
+    assert.ok(['meteofrance_seamless', 'best_match'].includes(source.modele));
+    const { debut, fin } = joursPrevisions(annee);
+    assert.deepEqual(source.jours_de_paris, { debut, fin });
+    assert.equal(heures[0].date_paris, debut);
+    assert.equal(heures.at(-1)!.date_paris, fin);
+    assert.equal(heures.length, joursEntre(debut, fin).length * 24);
+    assert.equal(heures.length, source.nombre_heures);
+    assert.equal(heures[0].heure_utc, source.premiere_heure_utc);
+    assert.equal(heures.at(-1)!.heure_utc, source.derniere_heure_utc);
+    // Pluie et ET0 complètes (règle de couverture, § 6) ; les brutes ne sont rangées que complètes.
+    const vides = heures.flatMap((h) => Object.entries(h.valeurs).filter(([, v]) => v === null).map(([c]) => `${c} à ${h.heure_utc}`));
+    assert.deepEqual(vides, []);
+  });
+}

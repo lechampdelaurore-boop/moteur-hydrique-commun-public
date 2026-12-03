@@ -1,5 +1,6 @@
-# Banc d'essai (MC-36) : télécharge la météo d'Open-Meteo, classe les années et
-# range la météo des 3 années retenues (dépôt public : minutes gratuites).
+# Banc d'essai (MC-36) : télécharge la météo d'Open-Meteo, classe les années,
+# range la météo des 3 années retenues et de l'année en plus (2025), avec les
+# prévisions archivées de celle-ci (dépôt public : minutes gratuites).
 # Les fichiers produits sont joints au job (« banc-donnees ») pour être relus et
 # versionnés dans la PR ; le job dit si le choix des années a changé.
 name: Banc
@@ -39,6 +40,8 @@ jobs:
           fi
       - run: npm run banc:classer
       - run: npm run banc:annees
+      # Prévisions archivées J+1 à J+4 de l'année en plus (2025), pour la passe 2 (contrat, § 6).
+      - run: npm run banc:previsions
       - run: node --test --experimental-strip-types banc/tests/fichiers.test.ts
       - name: Comparer au choix versionné
         run: |
