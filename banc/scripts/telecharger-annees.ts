@@ -1,7 +1,8 @@
 /**
- * Étape 3 du banc (réseau) : pour chacune des 3 années retenues, la réponse
- * d'Open-Meteo telle quelle, avec la pluie heure par heure, pour que le rejeu de
- * Tlaloc fasse tomber la pluie à son heure (demande de Nicolas du 22/11).
+ * Étape 3 du banc (réseau) : pour chacune des 3 années retenues et des années
+ * en plus (2025, passe 2), la réponse d'Open-Meteo telle quelle, avec la pluie
+ * heure par heure, pour que le rejeu de Tlaloc fasse tomber la pluie à son heure
+ * (demande de Nicolas du 22/11).
  *   banc/meteo/<année>/open-meteo-<année>.json
  * Ses valeurs journalières doivent être celles du CSV de la même année : un
  * écart arrête tout.
@@ -14,11 +15,12 @@ import { fenetreMeteo } from '../src/dates.ts';
 import { lireCsv, lireJournalier } from '../src/meteo.ts';
 import type { ReponseJournaliere } from '../src/meteo.ts';
 import { obtenir, urlReanalyse } from '../src/open-meteo.ts';
+import { ANNEES_EN_PLUS } from '../src/previsions.ts';
 
 const BANC = new URL('../', import.meta.url);
 const classement = JSON.parse(readFileSync(new URL('rapport/classement-annees.json', BANC), 'utf8')) as Classement;
 
-for (const { annee } of Object.values(classement.choix)) {
+for (const annee of [...Object.values(classement.choix).map((c) => c.annee), ...ANNEES_EN_PLUS]) {
   const { debut, fin } = fenetreMeteo(annee);
   const { texte, json } = await obtenir(urlReanalyse(debut, fin, true), 4_000);
   if (json.error === true) throw new Error(`Open-Meteo refuse ${annee} : ${String(json.reason)}`);

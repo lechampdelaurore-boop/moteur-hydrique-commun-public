@@ -18,6 +18,7 @@
     "banc:telecharger": "node --experimental-strip-types banc/scripts/telecharger.ts",
     "banc:classer": "node --experimental-strip-types banc/scripts/classer.ts",
     "banc:annees": "node --experimental-strip-types banc/scripts/telecharger-annees.ts",
+    "banc:previsions": "node --experimental-strip-types banc/scripts/telecharger-previsions.ts",
     "banc:rejouer": "node --experimental-strip-types banc/scripts/rejouer.ts"
   },
   "devDependencies": {

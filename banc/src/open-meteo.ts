@@ -57,6 +57,24 @@ export function urlPrevisionsPrecedentes(debut: string, fin: string, modele: str
   return `${URL_PREVISIONS_PRECEDENTES}?${p}`;
 }
 
+/**
+ * Prévisions archivées heure par heure, en UTC (`timezone=GMT`), vent en m/s
+ * (passe 2 de l'année en plus, `previsions.ts`).
+ */
+export function urlPrevisionsHoraires(debut: string, fin: string, modele: string, variables: readonly string[]): string {
+  const p = new URLSearchParams({
+    latitude: String(LIEU.latitude),
+    longitude: String(LIEU.longitude),
+    start_date: debut,
+    end_date: fin,
+    hourly: variables.join(','),
+    timezone: 'GMT',
+    wind_speed_unit: 'ms',
+  });
+  if (modele !== 'best_match') p.set('models', modele);
+  return `${URL_PREVISIONS_PRECEDENTES}?${p}`;
+}
+
 export type Reponse = { texte: string; json: Record<string, unknown> };
 
 /**
