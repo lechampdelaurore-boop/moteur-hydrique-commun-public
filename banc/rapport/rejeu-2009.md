@@ -10,19 +10,19 @@ Surface : 3 635 m² ; mm pondérés par la surface, jours en moyenne pondéré
 
 | Indicateur | OTF | Tlaloc |
 |---|---|---|
-| Eau apportée (mm) | 381,83 | 722,82 |
-| Eau apportée sans bassinage (mm) | 381,83 | 637,33 |
-| Eau perdue (mm) | 89,28 | 186,66 |
-| Écart au besoin, somme (mm) | 52,19 | 339,51 |
-| Écart au besoin, valeurs absolues (mm) | 92,68 | 384,13 |
+| Eau apportée (mm) | 381,83 | 617,79 |
+| Eau apportée sans bassinage (mm) | 381,83 | 532,3 |
+| Eau perdue (mm) | 89,28 | 88,23 |
+| Écart au besoin, somme (mm) | 52,19 | 234,49 |
+| Écart au besoin, valeurs absolues (mm) | 92,68 | 291,97 |
 | Eau non placée (mm, la même pour les deux juges) | 27,38 | 0 |
-| Jours sous le seuil propre | 42,09 (15) | 0,69 (5) |
-| Jours sous le seuil commun (Dr > 0,5 × RAW) | 112,13 (15) | 5,01 (14) |
-| Jours en stress (Dr > RAW) | 42,09 (15) | 0 (0) |
+| Jours sous le seuil propre | 42,09 (15) | 7,38 (7) |
+| Jours sous le seuil commun (Dr > 0,5 × RAW) | 112,13 (15) | 35,55 (15) |
+| Jours en stress (Dr > RAW) | 42,09 (15) | 0,15 (1) |
 | Jours à réserve vide (Dr ≥ RU) | 0,08 (1) | 0 (0) |
-| Nombre d'arrosages (passages d'une vanne), dont bassinages | 715 (0) | 11894 (7635) |
+| Nombre d'arrosages (passages d'une vanne), dont bassinages | 715 (0) | 11661 (7635) |
 
-Eau apportée : **écart** de 340,99 mm (au-delà de 1 % de l'eau de la saison) ; voir les parcelles.
+Eau apportée : **écart** de 235,96 mm (au-delà de 1 % de l'eau de la saison) ; voir les parcelles.
 
 ## Ferme, juge Tlaloc
 
@@ -30,19 +30,19 @@ Surface : 3 635 m² ; mm pondérés par la surface, jours en moyenne pondéré
 
 | Indicateur | OTF | Tlaloc |
 |---|---|---|
-| Eau apportée (mm) | 381,83 | 722,82 |
-| Eau apportée sans bassinage (mm) | 381,83 | 637,33 |
-| Eau perdue (mm) | 56,34 | 169,36 |
-| Écart au besoin, somme (mm) | -15,11 | 272,21 |
-| Écart au besoin, valeurs absolues (mm) | 103,27 | 336,86 |
+| Eau apportée (mm) | 381,83 | 617,79 |
+| Eau apportée sans bassinage (mm) | 381,83 | 532,3 |
+| Eau perdue (mm) | 56,34 | 78,86 |
+| Écart au besoin, somme (mm) | -15,11 | 167,18 |
+| Écart au besoin, valeurs absolues (mm) | 103,27 | 250,76 |
 | Eau non placée (mm, la même pour les deux juges) | 27,38 | 0 |
-| Jours sous le seuil propre | 71,73 (15) | 6,72 (13) |
-| Jours sous le seuil commun (Dr > 0,5 × RAW) | 106,95 (15) | 6,72 (13) |
+| Jours sous le seuil propre | 71,73 (15) | 20,13 (14) |
+| Jours sous le seuil commun (Dr > 0,5 × RAW) | 106,95 (15) | 20,13 (14) |
 | Jours en stress (Dr > RAW) | 46,68 (15) | 0 (0) |
 | Jours à réserve vide (Dr ≥ RU) | 1,23 (7) | 0 (0) |
-| Nombre d'arrosages (passages d'une vanne), dont bassinages | 715 (0) | 11894 (7635) |
+| Nombre d'arrosages (passages d'une vanne), dont bassinages | 715 (0) | 11661 (7635) |
 
-Eau apportée : **écart** de 340,99 mm (au-delà de 1 % de l'eau de la saison) ; voir les parcelles.
+Eau apportée : **écart** de 235,96 mm (au-delà de 1 % de l'eau de la saison) ; voir les parcelles.
 
 Hors des comparaisons de la ferme (sans débit de vanne chez Tlaloc, d'accord avec Nicolas sur la PR n° 19) : pa62. Leur eau est rapportée à part, dans le tableau des parcelles.
 
@@ -50,22 +50,22 @@ Hors des comparaisons de la ferme (sans débit de vanne chez Tlaloc, d'accord av
 
 | Parcelle | Surface (m²) | Serre | Eau OTF (mm) | Eau Tlaloc (mm) | Perdue OTF | Perdue Tlaloc | Stress OTF (j) | Stress Tlaloc (j) | Non placée OTF | Non placée Tlaloc |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pa1 | 210 | oui | 595,01 | 1 092,48 | 25,36 | 273,54 | 24 | 0 | 23,49 | 0 |
-| pa2 | 210 | oui | 585,56 | 1 044,15 | 23,07 | 233,42 | 27 | 0 | 30,55 | 0 |
-| pa3 | 210 | oui | 566,67 | 993,46 | 46,89 | 219,64 | 8 | 0 | 29,48 | 0 |
-| pa4 | 210 | oui | 526,12 | 766,54 | 30,04 | 254,16 | 17 | 0 | 22,85 | 0 |
-| pa5 | 137,5 | oui | 699,37 | 1 001,36 | 142,04 | 147,89 | 74 | 0 | 32,82 | 0 |
-| pa61 | 137,5 | oui | 534,98 | 783,2 | 36,31 | 221,84 | 26 | 0 | 34,36 | 0 |
+| pa1 | 210 | oui | 595,01 | 816,93 | 25,36 | 0 | 24 | 0 | 23,49 | 0 |
+| pa2 | 210 | oui | 585,56 | 810,4 | 23,07 | 0,44 | 27 | 0 | 30,55 | 0 |
+| pa3 | 210 | oui | 566,67 | 775,27 | 46,89 | 2,02 | 8 | 0 | 29,48 | 0 |
+| pa4 | 210 | oui | 526,12 | 542,93 | 30,04 | 28,72 | 17 | 0 | 22,85 | 0 |
+| pa5 | 137,5 | oui | 699,37 | 886,36 | 142,04 | 32,14 | 74 | 4 | 32,82 | 0 |
+| pa61 | 137,5 | oui | 534,98 | 565,02 | 36,31 | 0 | 26 | 0 | 34,36 | 0 |
 | pa62 (hors comparaison) | 140 | oui | 564,17 | 0 | 29,28 | 0 | 30 | 350 | 25,63 | 0 |
-| pj1 | 300 | non | 324,92 | 637,69 | 128,33 | 148,66 | 45 | 0 | 30,41 | 0 |
-| pj2 | 300 | non | 317,88 | 680,28 | 129,49 | 208,83 | 63 | 0 | 28,85 | 0 |
-| pj3 | 300 | non | 341,97 | 634,31 | 136,55 | 137,83 | 57 | 0 | 40,37 | 0 |
-| pj4 | 300 | non | 290,31 | 598,34 | 99,96 | 142,46 | 47 | 0 | 24,11 | 0 |
-| pj5 | 300 | non | 301,09 | 608,47 | 114,82 | 163,65 | 70 | 0 | 28,06 | 0 |
-| pj6 | 300 | non | 200,82 | 470,56 | 61,12 | 122,36 | 20 | 0 | 11,88 | 0 |
-| pj7 | 300 | non | 326,88 | 746,41 | 115,4 | 255,29 | 74 | 0 | 36,07 | 0 |
-| pj8 | 300 | non | 263,13 | 616,53 | 82,94 | 174 | 19 | 0 | 15,46 | 0 |
-| ppep | 120 | non | 256,08 | 549,99 | 109,14 | 131,68 | 40 | 0 | 28,38 | 0 |
+| pj1 | 300 | non | 324,92 | 593,25 | 128,33 | 115,15 | 45 | 0 | 30,41 | 0 |
+| pj2 | 300 | non | 317,88 | 635,28 | 129,49 | 167,23 | 63 | 0 | 28,85 | 0 |
+| pj3 | 300 | non | 341,97 | 615,56 | 136,55 | 120,44 | 57 | 0 | 40,37 | 0 |
+| pj4 | 300 | non | 290,31 | 553,06 | 99,96 | 102,07 | 47 | 0 | 24,11 | 0 |
+| pj5 | 300 | non | 301,09 | 565,97 | 114,82 | 128,29 | 70 | 0 | 28,06 | 0 |
+| pj6 | 300 | non | 200,82 | 397,22 | 61,12 | 73,61 | 20 | 0 | 11,88 | 0 |
+| pj7 | 300 | non | 326,88 | 670,99 | 115,4 | 190,53 | 74 | 0 | 36,07 | 0 |
+| pj8 | 300 | non | 263,13 | 520,14 | 82,94 | 92,46 | 19 | 0 | 15,46 | 0 |
+| ppep | 120 | non | 256,08 | 517,58 | 109,14 | 106,73 | 40 | 0 | 28,38 | 0 |
 
 Les arrosages de Tlaloc sont lus un par un, à leurs heures (`plan-tlaloc-<année>-arrosages.csv`) : le juge horaire (Tlaloc) les place à l'heure de leur début, le juge journalier (OTF) les compte dans leur jour. Chacun entre au sol pour la part que le plan de Tlaloc compte (`mm_sol`, un bassinage court pour un quart) ; « eau apportée » les garde en entier.
 

@@ -1,7 +1,7 @@
 {
  "format": "banc-opuntia-plan",
  "version": 1,
- "opuntia": "v723 · 26/11/2026 18:50",
+ "opuntia": "v764 · 03/12/2026 20:30",
  "annee": 2009,
  "du": "2009-01-01",
  "au": "2009-12-31",
@@ -349,71 +349,71 @@
  ],
  "totaux": {
   "pa1": {
-   "mm": 1093.27,
-   "m3": 229.59
+   "mm": 817.72,
+   "m3": 171.72
   },
   "pa2": {
-   "mm": 1044.94,
-   "m3": 219.44
+   "mm": 811.19,
+   "m3": 170.35
   },
   "pa3": {
-   "mm": 994.25,
-   "m3": 208.79
+   "mm": 776.05,
+   "m3": 162.97
   },
   "pa4": {
-   "mm": 766.58,
-   "m3": 160.98
+   "mm": 542.97,
+   "m3": 114.02
   },
   "pa5": {
-   "mm": 1001.67,
-   "m3": 137.73
+   "mm": 886.67,
+   "m3": 121.92
   },
   "pa61": {
-   "mm": 783.22,
-   "m3": 107.69
+   "mm": 565.04,
+   "m3": 77.69
   },
   "pa62": {
    "mm": 0,
    "m3": 0
   },
   "pj1": {
-   "mm": 637.69,
-   "m3": 191.31
+   "mm": 593.24,
+   "m3": 177.97
   },
   "pj2": {
-   "mm": 680.28,
-   "m3": 204.08
+   "mm": 635.28,
+   "m3": 190.58
   },
   "pj3": {
-   "mm": 634.31,
-   "m3": 190.29
+   "mm": 615.56,
+   "m3": 184.67
   },
   "pj4": {
-   "mm": 598.33,
-   "m3": 179.5
+   "mm": 553.06,
+   "m3": 165.92
   },
   "pj5": {
-   "mm": 608.47,
-   "m3": 182.54
+   "mm": 565.97,
+   "m3": 169.79
   },
   "pj6": {
-   "mm": 470.56,
-   "m3": 141.17
+   "mm": 397.22,
+   "m3": 119.17
   },
   "pj7": {
-   "mm": 746.39,
-   "m3": 223.92
+   "mm": 670.97,
+   "m3": 201.29
   },
   "pj8": {
-   "mm": 616.53,
-   "m3": 184.96
+   "mm": 520.14,
+   "m3": 156.04
   },
   "ppep": {
-   "mm": 550,
-   "m3": 66
+   "mm": 517.58,
+   "m3": 62.11
   }
  },
- "m3_total": 2627.99,
+ "m3_total": 2246.22,
  "evenements": [
   {
    "date": "2009-01-01",
@@ -426,15 +426,6 @@
   },
   {
    "date": "2009-01-02",
-   "fond": false,
-   "plan": true,
-   "complements": 5,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-03",
    "fond": false,
    "plan": true,
    "complements": 0,
@@ -456,6 +447,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-03",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -472,16 +472,7 @@
    "date": "2009-01-05",
    "fond": true,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-06",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p5",
@@ -496,6 +487,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-06",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -511,15 +511,6 @@
   {
    "date": "2009-01-08",
    "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-09",
-   "fond": false,
    "plan": true,
    "complements": 0,
    "suspensions": [
@@ -529,13 +520,22 @@
     },
     {
      "module": "p6",
-     "jours": 2
+     "jours": 3
     },
     {
      "module": "p7",
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-09",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -551,17 +551,8 @@
   {
    "date": "2009-01-11",
    "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-12",
-   "fond": true,
    "plan": true,
-   "complements": 1,
+   "complements": 3,
    "suspensions": [
     {
      "module": "p4",
@@ -572,6 +563,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-12",
+   "fond": true,
+   "plan": true,
+   "complements": 2,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -587,26 +587,8 @@
   {
    "date": "2009-01-14",
    "fond": false,
-   "plan": false,
+   "plan": true,
    "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-15",
-   "fond": true,
-   "plan": true,
-   "complements": 9,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-16",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
    "suspensions": [
     {
      "module": "p4",
@@ -621,11 +603,38 @@
    "sans_creneau_mm": 0
   },
   {
+   "date": "2009-01-15",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-16",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
    "date": "2009-01-17",
    "fond": false,
    "plan": true,
-   "complements": 5,
-   "suspensions": [],
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -641,6 +650,15 @@
   {
    "date": "2009-01-19",
    "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-20",
+   "fond": false,
    "plan": true,
    "complements": 0,
    "suspensions": [
@@ -657,15 +675,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-20",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -681,8 +690,17 @@
   {
    "date": "2009-01-22",
    "fond": true,
-   "plan": true,
+   "plan": false,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-23",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p5",
@@ -697,15 +715,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-23",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -723,7 +732,20 @@
    "fond": false,
    "plan": true,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-26",
+   "fond": true,
+   "plan": true,
+   "complements": 2,
    "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
     {
      "module": "p5",
      "jours": 3
@@ -737,15 +759,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-01-26",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -762,7 +775,16 @@
    "date": "2009-01-28",
    "fond": false,
    "plan": true,
-   "complements": 0,
+   "complements": 2,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-01-29",
+   "fond": true,
+   "plan": true,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p4",
@@ -785,19 +807,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-01-29",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-01-30",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -807,6 +820,15 @@
    "fond": false,
    "plan": true,
    "complements": 1,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-01",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p4",
@@ -821,25 +843,25 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-02-01",
-   "fond": false,
-   "plan": true,
-   "complements": 5,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-02-02",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-02-03",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-04",
    "fond": false,
    "plan": true,
    "complements": 0,
@@ -861,15 +883,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-02-04",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -885,6 +898,15 @@
   {
    "date": "2009-02-06",
    "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-07",
+   "fond": false,
    "plan": true,
    "complements": 0,
    "suspensions": [
@@ -905,15 +927,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-02-07",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -929,8 +942,17 @@
   {
    "date": "2009-02-09",
    "fond": true,
-   "plan": true,
+   "plan": false,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-10",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p4",
@@ -949,15 +971,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-02-10",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -974,6 +987,15 @@
    "date": "2009-02-12",
    "fond": true,
    "plan": true,
+   "complements": 2,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-13",
+   "fond": false,
+   "plan": true,
    "complements": 0,
    "suspensions": [
     {
@@ -997,19 +1019,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-02-13",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-02-14",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1017,8 +1030,17 @@
   {
    "date": "2009-02-15",
    "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-16",
+   "fond": true,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -1037,15 +1059,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-02-16",
-   "fond": true,
-   "plan": true,
-   "complements": 5,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -1061,6 +1074,15 @@
   {
    "date": "2009-02-18",
    "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-19",
+   "fond": true,
    "plan": true,
    "complements": 0,
    "suspensions": [
@@ -1081,15 +1103,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-02-19",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -1105,13 +1118,18 @@
   {
    "date": "2009-02-21",
    "fond": false,
-   "plan": true,
+   "plan": false,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-02-22",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
    "suspensions": [
-    {
-     "module": "p4",
-     "jours": 2
-    },
     {
      "module": "p5",
      "jours": 3
@@ -1129,19 +1147,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-02-22",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-02-23",
    "fond": true,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1149,18 +1158,9 @@
   {
    "date": "2009-02-24",
    "fond": false,
-   "plan": true,
-   "complements": 2,
-   "suspensions": [
-    {
-     "module": "p5",
-     "jours": 2
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    }
-   ],
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -1168,16 +1168,29 @@
    "date": "2009-02-25",
    "fond": false,
    "plan": true,
-   "complements": 5,
-   "suspensions": [],
+   "complements": 2,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 2
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-02-26",
    "fond": true,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1186,7 +1199,7 @@
    "date": "2009-02-27",
    "fond": false,
    "plan": true,
-   "complements": 7,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1195,16 +1208,8 @@
    "date": "2009-02-28",
    "fond": false,
    "plan": true,
-   "complements": 0,
+   "complements": 1,
    "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
     {
      "module": "p6",
      "jours": 3
@@ -1229,8 +1234,8 @@
   {
    "date": "2009-03-02",
    "fond": true,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1239,7 +1244,7 @@
    "date": "2009-03-03",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -1247,6 +1252,10 @@
     },
     {
      "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
      "jours": 3
     },
     {
@@ -1348,8 +1357,8 @@
   {
    "date": "2009-03-10",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1432,8 +1441,8 @@
   {
    "date": "2009-03-16",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1451,7 +1460,7 @@
    "date": "2009-03-18",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -1472,8 +1481,8 @@
   {
    "date": "2009-03-19",
    "fond": true,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1482,7 +1491,7 @@
    "date": "2009-03-20",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1491,7 +1500,7 @@
    "date": "2009-03-21",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p6",
@@ -1508,8 +1517,8 @@
   {
    "date": "2009-03-22",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 2,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1517,8 +1526,8 @@
   {
    "date": "2009-03-23",
    "fond": true,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1529,6 +1538,10 @@
    "plan": true,
    "complements": 0,
    "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
     {
      "module": "p5",
      "jours": 3
@@ -1548,8 +1561,8 @@
   {
    "date": "2009-03-25",
    "fond": false,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1557,8 +1570,8 @@
   {
    "date": "2009-03-26",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1567,7 +1580,7 @@
    "date": "2009-03-27",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -1605,8 +1618,8 @@
   {
    "date": "2009-03-29",
    "fond": false,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1614,8 +1627,8 @@
   {
    "date": "2009-03-30",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1624,7 +1637,7 @@
    "date": "2009-03-31",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p5",
@@ -1655,7 +1668,7 @@
    "date": "2009-04-02",
    "fond": true,
    "plan": true,
-   "complements": 4,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1664,7 +1677,7 @@
    "date": "2009-04-03",
    "fond": false,
    "plan": true,
-   "complements": 4,
+   "complements": 6,
    "suspensions": [
     {
      "module": "p6",
@@ -1677,8 +1690,8 @@
   {
    "date": "2009-04-04",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1687,7 +1700,7 @@
    "date": "2009-04-05",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1696,7 +1709,7 @@
    "date": "2009-04-06",
    "fond": true,
    "plan": true,
-   "complements": 0,
+   "complements": 3,
    "suspensions": [
     {
      "module": "p5",
@@ -1727,7 +1740,7 @@
    "date": "2009-04-08",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1736,22 +1749,22 @@
    "date": "2009-04-09",
    "fond": true,
    "plan": true,
-   "complements": 7,
-   "suspensions": [],
+   "complements": 5,
+   "suspensions": [
+    {
+     "module": "p6",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-04-10",
    "fond": false,
-   "plan": true,
-   "complements": 4,
-   "suspensions": [
-    {
-     "module": "p8",
-     "jours": 3
-    }
-   ],
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -1768,17 +1781,12 @@
    "date": "2009-04-12",
    "fond": false,
    "plan": true,
-   "complements": 9,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-04-13",
-   "fond": true,
-   "plan": true,
-   "complements": 5,
+   "complements": 3,
    "suspensions": [
+    {
+     "module": "p5",
+     "jours": 2
+    },
     {
      "module": "p8",
      "jours": 3
@@ -1788,10 +1796,19 @@
    "sans_creneau_mm": 0
   },
   {
+   "date": "2009-04-13",
+   "fond": true,
+   "plan": true,
+   "complements": 6,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
    "date": "2009-04-14",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1801,24 +1818,7 @@
    "fond": false,
    "plan": true,
    "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-04-16",
-   "fond": true,
-   "plan": true,
-   "complements": 0,
    "suspensions": [
-    {
-     "module": "p4",
-     "jours": 2
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
     {
      "module": "p8",
      "jours": 3
@@ -1828,16 +1828,16 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-04-17",
-   "fond": false,
-   "plan": true,
-   "complements": 4,
+   "date": "2009-04-16",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-04-18",
+   "date": "2009-04-17",
    "fond": false,
    "plan": false,
    "complements": 0,
@@ -1846,24 +1846,41 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-04-19",
+   "date": "2009-04-18",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 0,
    "suspensions": [
     {
-     "module": "p6",
+     "module": "p4",
      "jours": 3
     },
     {
-     "module": "p7",
+     "module": "p5",
      "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 2
+    },
+    {
+     "module": "p7",
+     "jours": 2
     },
     {
      "module": "p8",
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-04-19",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -1880,7 +1897,7 @@
    "date": "2009-04-21",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 10,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1889,7 +1906,7 @@
    "date": "2009-04-22",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 4,
    "suspensions": [
     {
      "module": "p8",
@@ -1912,7 +1929,7 @@
    "date": "2009-04-24",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1921,7 +1938,7 @@
    "date": "2009-04-25",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1935,10 +1952,6 @@
     {
      "module": "p5",
      "jours": 3
-    },
-    {
-     "module": "p8",
-     "jours": 3
     }
    ],
    "sans_creneau": 0,
@@ -1947,8 +1960,8 @@
   {
    "date": "2009-04-27",
    "fond": true,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1966,7 +1979,7 @@
    "date": "2009-04-29",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p6",
@@ -1984,7 +1997,7 @@
    "date": "2009-04-30",
    "fond": true,
    "plan": true,
-   "complements": 4,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -1993,7 +2006,7 @@
    "date": "2009-05-01",
    "fond": false,
    "plan": true,
-   "complements": 4,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2001,8 +2014,8 @@
   {
    "date": "2009-05-02",
    "fond": false,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2011,7 +2024,7 @@
    "date": "2009-05-03",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 3,
    "suspensions": [
     {
      "module": "p6",
@@ -2034,7 +2047,7 @@
    "date": "2009-05-05",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2043,7 +2056,7 @@
    "date": "2009-05-06",
    "fond": false,
    "plan": true,
-   "complements": 11,
+   "complements": 12,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2070,7 +2083,7 @@
    "date": "2009-05-09",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 4,
    "suspensions": [
     {
      "module": "p5",
@@ -2088,7 +2101,7 @@
    "date": "2009-05-10",
    "fond": false,
    "plan": true,
-   "complements": 7,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2097,7 +2110,7 @@
    "date": "2009-05-11",
    "fond": true,
    "plan": true,
-   "complements": 9,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2106,7 +2119,7 @@
    "date": "2009-05-12",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2115,12 +2128,8 @@
    "date": "2009-05-13",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 3,
    "suspensions": [
-    {
-     "module": "p5",
-     "jours": 3
-    },
     {
      "module": "p6",
      "jours": 3
@@ -2141,8 +2150,8 @@
   {
    "date": "2009-05-15",
    "fond": false,
-   "plan": true,
-   "complements": 6,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2150,8 +2159,8 @@
   {
    "date": "2009-05-16",
    "fond": false,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2160,7 +2169,7 @@
    "date": "2009-05-17",
    "fond": false,
    "plan": true,
-   "complements": 13,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2168,8 +2177,8 @@
   {
    "date": "2009-05-18",
    "fond": true,
-   "plan": true,
-   "complements": 9,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2178,7 +2187,7 @@
    "date": "2009-05-19",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 13,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2187,7 +2196,7 @@
    "date": "2009-05-20",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2205,7 +2214,7 @@
    "date": "2009-05-22",
    "fond": false,
    "plan": true,
-   "complements": 6,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2223,7 +2232,7 @@
    "date": "2009-05-24",
    "fond": false,
    "plan": true,
-   "complements": 6,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2241,7 +2250,7 @@
    "date": "2009-05-26",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2273,7 +2282,7 @@
    "date": "2009-05-29",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p6",
@@ -2286,8 +2295,8 @@
   {
    "date": "2009-05-30",
    "fond": false,
-   "plan": true,
-   "complements": 5,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2295,8 +2304,8 @@
   {
    "date": "2009-05-31",
    "fond": false,
-   "plan": true,
-   "complements": 9,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2305,7 +2314,7 @@
    "date": "2009-06-01",
    "fond": true,
    "plan": true,
-   "complements": 15,
+   "complements": 17,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2323,7 +2332,7 @@
    "date": "2009-06-03",
    "fond": false,
    "plan": true,
-   "complements": 11,
+   "complements": 14,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2390,8 +2399,8 @@
   {
    "date": "2009-06-09",
    "fond": false,
-   "plan": true,
-   "complements": 5,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2400,7 +2409,7 @@
    "date": "2009-06-10",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 9,
    "suspensions": [
     {
      "module": "p6",
@@ -2418,7 +2427,7 @@
    "date": "2009-06-11",
    "fond": true,
    "plan": true,
-   "complements": 12,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2427,7 +2436,7 @@
    "date": "2009-06-12",
    "fond": false,
    "plan": true,
-   "complements": 13,
+   "complements": 12,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2436,7 +2445,7 @@
    "date": "2009-06-13",
    "fond": false,
    "plan": true,
-   "complements": 9,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2454,7 +2463,7 @@
    "date": "2009-06-15",
    "fond": true,
    "plan": true,
-   "complements": 9,
+   "complements": 10,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2463,7 +2472,7 @@
    "date": "2009-06-16",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2471,8 +2480,8 @@
   {
    "date": "2009-06-17",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 2,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2480,8 +2489,8 @@
   {
    "date": "2009-06-18",
    "fond": true,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2490,7 +2499,7 @@
    "date": "2009-06-19",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p8",
@@ -2513,7 +2522,7 @@
    "date": "2009-06-21",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2521,8 +2530,8 @@
   {
    "date": "2009-06-22",
    "fond": true,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 12,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2531,7 +2540,7 @@
    "date": "2009-06-23",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 5,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2540,7 +2549,7 @@
    "date": "2009-06-24",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2581,7 +2590,7 @@
    "date": "2009-06-28",
    "fond": false,
    "plan": true,
-   "complements": 13,
+   "complements": 12,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2599,7 +2608,7 @@
    "date": "2009-06-30",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2608,7 +2617,7 @@
    "date": "2009-07-01",
    "fond": false,
    "plan": true,
-   "complements": 12,
+   "complements": 10,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2626,7 +2635,7 @@
    "date": "2009-07-03",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2680,7 +2689,7 @@
    "date": "2009-07-08",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2689,7 +2698,7 @@
    "date": "2009-07-09",
    "fond": true,
    "plan": true,
-   "complements": 10,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2706,8 +2715,8 @@
   {
    "date": "2009-07-11",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 15,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2716,7 +2725,7 @@
    "date": "2009-07-12",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 12,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2725,7 +2734,7 @@
    "date": "2009-07-13",
    "fond": true,
    "plan": true,
-   "complements": 11,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2743,7 +2752,7 @@
    "date": "2009-07-15",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2752,7 +2761,7 @@
    "date": "2009-07-16",
    "fond": true,
    "plan": true,
-   "complements": 4,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p5",
@@ -2774,8 +2783,8 @@
   {
    "date": "2009-07-18",
    "fond": false,
-   "plan": true,
-   "complements": 11,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2784,7 +2793,7 @@
    "date": "2009-07-19",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2847,7 +2856,7 @@
    "date": "2009-07-26",
    "fond": false,
    "plan": true,
-   "complements": 9,
+   "complements": 8,
    "suspensions": [
     {
      "module": "p5",
@@ -2861,7 +2870,7 @@
    "date": "2009-07-27",
    "fond": true,
    "plan": true,
-   "complements": 20,
+   "complements": 19,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2879,7 +2888,7 @@
    "date": "2009-07-29",
    "fond": false,
    "plan": true,
-   "complements": 9,
+   "complements": 10,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2888,7 +2897,7 @@
    "date": "2009-07-30",
    "fond": true,
    "plan": true,
-   "complements": 11,
+   "complements": 13,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2897,7 +2906,7 @@
    "date": "2009-07-31",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 5,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2906,7 +2915,7 @@
    "date": "2009-08-01",
    "fond": false,
    "plan": true,
-   "complements": 6,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2915,7 +2924,7 @@
    "date": "2009-08-02",
    "fond": false,
    "plan": true,
-   "complements": 14,
+   "complements": 13,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2951,7 +2960,7 @@
    "date": "2009-08-06",
    "fond": true,
    "plan": true,
-   "complements": 2,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2969,7 +2978,7 @@
    "date": "2009-08-08",
    "fond": false,
    "plan": true,
-   "complements": 4,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p8",
@@ -2982,8 +2991,8 @@
   {
    "date": "2009-08-09",
    "fond": false,
-   "plan": true,
-   "complements": 6,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -2992,7 +3001,7 @@
    "date": "2009-08-10",
    "fond": true,
    "plan": true,
-   "complements": 9,
+   "complements": 10,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3019,7 +3028,7 @@
    "date": "2009-08-13",
    "fond": true,
    "plan": true,
-   "complements": 17,
+   "complements": 18,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3037,7 +3046,7 @@
    "date": "2009-08-15",
    "fond": false,
    "plan": true,
-   "complements": 14,
+   "complements": 13,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3046,7 +3055,7 @@
    "date": "2009-08-16",
    "fond": false,
    "plan": true,
-   "complements": 14,
+   "complements": 13,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3064,7 +3073,7 @@
    "date": "2009-08-18",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3073,7 +3082,7 @@
    "date": "2009-08-19",
    "fond": false,
    "plan": true,
-   "complements": 14,
+   "complements": 16,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3091,7 +3100,7 @@
    "date": "2009-08-21",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3109,7 +3118,7 @@
    "date": "2009-08-23",
    "fond": false,
    "plan": true,
-   "complements": 7,
+   "complements": 6,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3117,8 +3126,8 @@
   {
    "date": "2009-08-24",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3127,7 +3136,7 @@
    "date": "2009-08-25",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p8",
@@ -3159,7 +3168,7 @@
    "date": "2009-08-28",
    "fond": false,
    "plan": true,
-   "complements": 9,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3177,7 +3186,7 @@
    "date": "2009-08-30",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3194,8 +3203,8 @@
   {
    "date": "2009-09-01",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3244,7 +3253,7 @@
    "date": "2009-09-05",
    "fond": false,
    "plan": true,
-   "complements": 9,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3253,7 +3262,7 @@
    "date": "2009-09-06",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3271,7 +3280,7 @@
    "date": "2009-09-08",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3280,7 +3289,7 @@
    "date": "2009-09-09",
    "fond": false,
    "plan": true,
-   "complements": 10,
+   "complements": 8,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3289,7 +3298,7 @@
    "date": "2009-09-10",
    "fond": true,
    "plan": true,
-   "complements": 3,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3316,7 +3325,7 @@
    "date": "2009-09-13",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 2,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3325,7 +3334,7 @@
    "date": "2009-09-14",
    "fond": true,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -3338,8 +3347,8 @@
   {
    "date": "2009-09-15",
    "fond": false,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3347,8 +3356,8 @@
   {
    "date": "2009-09-16",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3401,7 +3410,7 @@
    "date": "2009-09-20",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 7,
    "suspensions": [
     {
      "module": "p4",
@@ -3418,8 +3427,8 @@
   {
    "date": "2009-09-21",
    "fond": true,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3427,8 +3436,8 @@
   {
    "date": "2009-09-22",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3436,8 +3445,8 @@
   {
    "date": "2009-09-23",
    "fond": false,
-   "plan": true,
-   "complements": 2,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3446,7 +3455,7 @@
    "date": "2009-09-24",
    "fond": true,
    "plan": true,
-   "complements": 3,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p4",
@@ -3460,7 +3469,7 @@
    "date": "2009-09-25",
    "fond": false,
    "plan": true,
-   "complements": 5,
+   "complements": 6,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3469,7 +3478,7 @@
    "date": "2009-09-26",
    "fond": false,
    "plan": true,
-   "complements": 6,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3478,7 +3487,7 @@
    "date": "2009-09-27",
    "fond": false,
    "plan": true,
-   "complements": 8,
+   "complements": 9,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3487,7 +3496,7 @@
    "date": "2009-09-28",
    "fond": true,
    "plan": true,
-   "complements": 7,
+   "complements": 6,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3496,7 +3505,7 @@
    "date": "2009-09-29",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3513,23 +3522,14 @@
   {
    "date": "2009-10-01",
    "fond": true,
-   "plan": true,
-   "complements": 6,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-10-02",
-   "fond": false,
-   "plan": true,
-   "complements": 5,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-10-03",
    "fond": false,
    "plan": false,
    "complements": 0,
@@ -3538,10 +3538,19 @@
    "sans_creneau_mm": 0
   },
   {
+   "date": "2009-10-03",
+   "fond": false,
+   "plan": true,
+   "complements": 13,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
    "date": "2009-10-04",
    "fond": false,
    "plan": true,
-   "complements": 11,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3550,7 +3559,7 @@
    "date": "2009-10-05",
    "fond": true,
    "plan": true,
-   "complements": 15,
+   "complements": 11,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3559,7 +3568,7 @@
    "date": "2009-10-06",
    "fond": false,
    "plan": true,
-   "complements": 0,
+   "complements": 1,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3567,14 +3576,9 @@
   {
    "date": "2009-10-07",
    "fond": false,
-   "plan": true,
-   "complements": 4,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    }
-   ],
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3582,8 +3586,13 @@
    "date": "2009-10-08",
    "fond": true,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p5",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3599,8 +3608,17 @@
   {
    "date": "2009-10-10",
    "fond": false,
-   "plan": true,
+   "plan": false,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-10-11",
+   "fond": false,
+   "plan": true,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p4",
@@ -3623,19 +3641,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-10-11",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-10-12",
    "fond": true,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3643,14 +3652,9 @@
   {
    "date": "2009-10-13",
    "fond": false,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    }
-   ],
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3658,16 +3662,21 @@
    "date": "2009-10-14",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
+   "complements": 2,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 2
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-10-15",
    "fond": true,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3676,18 +3685,14 @@
    "date": "2009-10-16",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
      "jours": 2
     },
     {
-     "module": "p5",
-     "jours": 2
-    },
-    {
-     "module": "p7",
+     "module": "p6",
      "jours": 2
     }
    ],
@@ -3706,8 +3711,8 @@
   {
    "date": "2009-10-18",
    "fond": false,
-   "plan": true,
-   "complements": 1,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3716,10 +3721,23 @@
    "date": "2009-10-19",
    "fond": true,
    "plan": true,
+   "complements": 4,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-10-20",
+   "fond": false,
+   "plan": true,
    "complements": 0,
    "suspensions": [
     {
-     "module": "p5",
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
      "jours": 3
     }
    ],
@@ -3727,19 +3745,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-10-20",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-10-21",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 3,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3747,8 +3756,17 @@
   {
    "date": "2009-10-22",
    "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-10-23",
+   "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p4",
@@ -3767,15 +3785,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-10-23",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3793,6 +3802,15 @@
    "fond": false,
    "plan": true,
    "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-10-26",
+   "fond": true,
+   "plan": true,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p4",
@@ -3800,34 +3818,21 @@
     },
     {
      "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
      "jours": 2
     },
     {
      "module": "p7",
-     "jours": 3
+     "jours": 2
     }
    ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-10-26",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-10-27",
    "fond": false,
-   "plan": true,
-   "complements": 3,
+   "plan": false,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3836,7 +3841,7 @@
    "date": "2009-10-28",
    "fond": false,
    "plan": true,
-   "complements": 3,
+   "complements": 4,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3845,7 +3850,7 @@
    "date": "2009-10-29",
    "fond": true,
    "plan": true,
-   "complements": 4,
+   "complements": 7,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -3854,8 +3859,13 @@
    "date": "2009-10-30",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 2
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3871,23 +3881,35 @@
   {
    "date": "2009-11-01",
    "fond": false,
-   "plan": true,
+   "plan": false,
    "complements": 0,
-   "suspensions": [
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-11-02",
    "fond": true,
-   "plan": false,
+   "plan": true,
    "complements": 0,
-   "suspensions": [],
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3903,32 +3925,6 @@
   {
    "date": "2009-11-04",
    "fond": false,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-05",
-   "fond": true,
    "plan": false,
    "complements": 0,
    "suspensions": [],
@@ -3936,19 +3932,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-11-06",
-   "fond": false,
+   "date": "2009-11-05",
+   "fond": true,
    "plan": true,
-   "complements": 4,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-07",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -3967,6 +3954,24 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-06",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-07",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3975,7 +3980,24 @@
    "fond": false,
    "plan": true,
    "complements": 2,
-   "suspensions": [],
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -3991,6 +4013,15 @@
   {
    "date": "2009-11-10",
    "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-11",
+   "fond": false,
    "plan": true,
    "complements": 0,
    "suspensions": [
@@ -4015,7 +4046,16 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-11-11",
+   "date": "2009-11-12",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-13",
    "fond": false,
    "plan": false,
    "complements": 0,
@@ -4024,19 +4064,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-11-12",
-   "fond": true,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-13",
+   "date": "2009-11-14",
    "fond": false,
    "plan": true,
-   "complements": 1,
+   "complements": 2,
    "suspensions": [
     {
      "module": "p4",
@@ -4059,19 +4090,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-11-14",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-11-15",
    "fond": false,
    "plan": true,
-   "complements": 2,
+   "complements": 0,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -4080,7 +4102,16 @@
    "date": "2009-11-16",
    "fond": true,
    "plan": true,
-   "complements": 0,
+   "complements": 3,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-17",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
    "suspensions": [
     {
      "module": "p4",
@@ -4099,19 +4130,10 @@
    "sans_creneau_mm": 0
   },
   {
-   "date": "2009-11-17",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
    "date": "2009-11-18",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 2,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -4120,21 +4142,8 @@
    "date": "2009-11-19",
    "fond": true,
    "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 2
-    },
-    {
-     "module": "p6",
-     "jours": 2
-    },
-    {
-     "module": "p7",
-     "jours": 2
-    }
-   ],
+   "complements": 1,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4142,14 +4151,81 @@
    "date": "2009-11-20",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    }
+   ],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-11-21",
    "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-22",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-23",
+   "fond": true,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-24",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-25",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-26",
+   "fond": true,
    "plan": true,
    "complements": 2,
    "suspensions": [
@@ -4160,42 +4236,6 @@
     {
      "module": "p5",
      "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-22",
-   "fond": false,
-   "plan": true,
-   "complements": 9,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-23",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-24",
-   "fond": false,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
     },
     {
      "module": "p6",
@@ -4206,24 +4246,6 @@
      "jours": 3
     }
    ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-25",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-26",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4231,33 +4253,16 @@
    "date": "2009-11-27",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
   {
    "date": "2009-11-28",
    "fond": false,
-   "plan": false,
-   "complements": 0,
+   "plan": true,
+   "complements": 2,
    "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
@@ -4266,16 +4271,7 @@
    "date": "2009-11-29",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-11-30",
-   "fond": true,
-   "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -4294,6 +4290,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-11-30",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4309,147 +4314,6 @@
   {
    "date": "2009-12-02",
    "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-03",
-   "fond": true,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-04",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-05",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-06",
-   "fond": false,
-   "plan": true,
-   "complements": 2,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-07",
-   "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-08",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-09",
-   "fond": false,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-10",
-   "fond": true,
-   "plan": true,
-   "complements": 2,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-11",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-12",
-   "fond": false,
    "plan": true,
    "complements": 1,
    "suspensions": [
@@ -4470,6 +4334,147 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-03",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-04",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-05",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-06",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-07",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-08",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-09",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-10",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-11",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-12",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4486,16 +4491,7 @@
    "date": "2009-12-14",
    "fond": true,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-15",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -4514,6 +4510,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-15",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4529,147 +4534,6 @@
   {
    "date": "2009-12-17",
    "fond": true,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-18",
-   "fond": false,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-19",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-20",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-21",
-   "fond": true,
-   "plan": true,
-   "complements": 2,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-22",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-23",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-24",
-   "fond": true,
-   "plan": true,
-   "complements": 0,
-   "suspensions": [
-    {
-     "module": "p4",
-     "jours": 3
-    },
-    {
-     "module": "p5",
-     "jours": 3
-    },
-    {
-     "module": "p6",
-     "jours": 3
-    },
-    {
-     "module": "p7",
-     "jours": 3
-    }
-   ],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-25",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-26",
-   "fond": false,
-   "plan": false,
-   "complements": 0,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-27",
-   "fond": false,
    "plan": true,
    "complements": 1,
    "suspensions": [
@@ -4690,6 +4554,147 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-18",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-19",
+   "fond": false,
+   "plan": true,
+   "complements": 1,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-20",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-21",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-22",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-23",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-24",
+   "fond": true,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-25",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-26",
+   "fond": false,
+   "plan": true,
+   "complements": 0,
+   "suspensions": [
+    {
+     "module": "p4",
+     "jours": 3
+    },
+    {
+     "module": "p5",
+     "jours": 3
+    },
+    {
+     "module": "p6",
+     "jours": 3
+    },
+    {
+     "module": "p7",
+     "jours": 3
+    }
+   ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-27",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
@@ -4706,16 +4711,7 @@
    "date": "2009-12-29",
    "fond": false,
    "plan": true,
-   "complements": 1,
-   "suspensions": [],
-   "sans_creneau": 0,
-   "sans_creneau_mm": 0
-  },
-  {
-   "date": "2009-12-30",
-   "fond": false,
-   "plan": true,
-   "complements": 1,
+   "complements": 0,
    "suspensions": [
     {
      "module": "p4",
@@ -4734,6 +4730,15 @@
      "jours": 3
     }
    ],
+   "sans_creneau": 0,
+   "sans_creneau_mm": 0
+  },
+  {
+   "date": "2009-12-30",
+   "fond": false,
+   "plan": false,
+   "complements": 0,
+   "suspensions": [],
    "sans_creneau": 0,
    "sans_creneau_mm": 0
   },
