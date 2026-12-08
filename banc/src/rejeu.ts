@@ -15,6 +15,7 @@ import type { TableKc } from './kc.ts';
 import type { JourMeteo } from './meteo.ts';
 import { rejouerOtf, type MaterielOtf, type ModuleOtf } from './cote-otf.ts';
 import { verifierPassages, type LignePlan, type PassagePlan, type SansCreneau } from './plan-tlaloc.ts';
+import { ANNEES_EN_PLUS } from './previsions.ts';
 import type { TableSol } from './sol.ts';
 
 const FUSEAU = 'Europe/Paris';
@@ -79,6 +80,17 @@ export function etatPasse2(annee: number, c: CouverturePrevisions): Passe2 {
   return { possible: false, raison: `${annee} n'est pas dans l'archive des prévisions d'Open-Meteo : le sondage du ${c.sonde_le} n'a trouvé l'archive complète que pour ${c.annees.filter((x) => x.couverte).map((x) => x.annee).join(', ') || 'aucune année'}, et les années plus anciennes comptent comme non couvertes` };
 }
 
+/** Une année en plus, hors classement (2025) : sa passe 2 est rejouée à part, dans son propre rapport (contrat, § 6, v0.10). */
+export const estAnneeEnPlus = (annee: number): boolean => (ANNEES_EN_PLUS as readonly number[]).includes(annee);
+
+/**
+ * Le garde-fou de la v0.8 (§ 6) : une des 3 années retenues que l'archive couvrirait arrête le rejeu, au lieu d'être
+ * dite omise. Une année en plus (2025), couverte par construction, est rejouée en passe 1 : sa passe 2 viendra à part.
+ */
+export function verifierPasse2(annee: number, passe2: Passe2): void {
+  if (passe2.possible && !estAnneeEnPlus(annee)) throw new Error(`${annee} : passe 2 possible (${passe2.raison}), mais elle n'est pas codée : à décider avant de rejouer`);
+}
+
 export type EntreeRejeu = {
   annee: number;
   parcelles: readonly ParcelleBanc[];
@@ -93,7 +105,7 @@ export type EntreeRejeu = {
   tableSol: TableSol;
   materiels: ReadonlyMap<string, MaterielOtf>;
   module: ModuleOtf;
-  /** L'état de la passe 2 de l'année (`etatPasse2`) : la passe 2 n'est pas codée, une année couverte arrête le rejeu. */
+  /** L'état de la passe 2 de l'année (`etatPasse2`) : la passe 2 n'est pas codée, une année retenue couverte arrête le rejeu (`verifierPasse2`). */
   passe2: Passe2;
   /** Parcelles dont le sol du juge est publié jour par jour (RU, RAW, manque, eau) dans le JSON du rapport. */
   detail?: readonly string[];
@@ -162,7 +174,7 @@ export function rejouerAnnee(e: EntreeRejeu): RapportAnnee {
     if (!avecPlan.has(p.id)) throw new Error(`${p.id} : absente du plan de Tlaloc`);
   }
   verifierPassages(e.passagesTlaloc, e.planTlaloc);
-  if (e.passe2.possible) throw new Error(`${e.annee} : passe 2 possible (${e.passe2.raison}), mais elle n'est pas codée : à décider avant de rejouer`);
+  verifierPasse2(e.annee, e.passe2);
   const ids = new Set(e.parcelles.map((p) => p.id));
   for (const x of e.sansCreneauTlaloc) if (!ids.has(x.parcelle)) throw new Error(`${x.date} : eau sans créneau pour une parcelle inconnue (${x.parcelle})`);
 
@@ -218,9 +230,16 @@ const TOLERANCE_EAU = 0.01;
 
 const nombre = (x: number) => x.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
+/** L'en-tête du rapport sur la passe 2 : omise (les 3 années retenues), ou à rejouer à part (une année en plus, § 6). */
+function enTetePasse2(r: RapportAnnee): string {
+  const passe1 = 'Ce rapport est celui de la passe 1, avec des prévisions parfaites (la météo réalisée).';
+  if (!r.passe_2.possible) return `**Passe 2 (prévisions archivées) : omise** : ${r.passe_2.raison} (contrat, § 6). ${passe1}`;
+  return `**Année en plus, hors classement ; passe 2 (prévisions archivées) : rejouée à part** : ${r.passe_2.raison}. Elle aura son propre rapport, quand le plan de Tlaloc en passe 2 sera reçu (contrat, § 6). ${passe1}`;
+}
+
 /** Le rapport d'une année, en Markdown : la ferme pour chaque juge, puis l'eau parcelle par parcelle. */
 export function rapportAnnee(r: RapportAnnee): string {
-  const l: string[] = [`# Banc d'essai, passe 1 : ${r.annee}`, '', `Module OTF au commit \`${r.module_otf_commit ?? 'inconnu'}\`. Contrat : \`docs/contrat-banc-essai.md\`, § 7 bis et § 7 ter. Aucun gagnant n'est désigné (D-065).`, '', `**Passe 2 (prévisions archivées) : ${r.passe_2.possible ? 'possible' : 'omise'}** : ${r.passe_2.raison} (contrat, § 6). Ce rapport est celui de la passe 1, avec des prévisions parfaites (la météo réalisée).`, ''];
+  const l: string[] = [`# Banc d'essai, passe 1 : ${r.annee}`, '', `Module OTF au commit \`${r.module_otf_commit ?? 'inconnu'}\`. Contrat : \`docs/contrat-banc-essai.md\`, § 7 bis et § 7 ter. Aucun gagnant n'est désigné (D-065).`, '', enTetePasse2(r), ''];
   for (const { cle, jeu } of JUGES) {
     const o = r.ferme.otf[cle];
     const t = r.ferme.tlaloc[cle];

@@ -9,7 +9,8 @@ Contrat : `docs/contrat-banc-essai.md`. Le banc rejoue 3 années entières (une 
 - Suite de la PR 2 (n° 20, fusionnée le 29/11) : le juge lit les arrosages de Tlaloc un par un, à leurs heures (`plan-tlaloc.ts`, `rejeu.ts` ; contrat § 7 bis et § 10).
 - Suite (n° 21 et 22, 29/11) : l'« eau sans créneau » de Tlaloc dans l'eau non placée, parcelle par parcelle, et son total du jour vérifié (`plan-tlaloc.ts`, `rejeu.ts` ; contrat § 7 bis et § 10).
 - PR 3 : passe 2 (prévisions archivées) et rapport. **Passe 2 omise** pour 2009, 2013 et 2019 (aucune n'est dans l'archive des prévisions, contrat § 6) ; chaque rapport le dit en tête.
-- PR 4 : **2025, année en plus**, hors classement, pour la passe 2 (contrat v0.9, § 6) : sa météo (réanalyse) et ses prévisions archivées J+1 à J+4, heure par heure. Le rejeu de 2025 attend l'export de la démo et les plans de Tlaloc 2025 (Nicolas).
+- PR 4 : **2025, année en plus**, hors classement, pour la passe 2 (contrat v0.9, § 6) : sa météo (réanalyse) et ses prévisions archivées J+1 à J+4, heure par heure. Export de la démo et plan de Tlaloc 2025 en passe 1 reçus de Nicolas le 8/12 (PR n° 26).
+- PR 5 a : **2025 rejouée en passe 1** (contrat v0.10, § 6), rapport `rapport/rejeu-2025.md` ; `npm run banc:rejouer` rejoue désormais les 3 années et 2025. Sa passe 2 sera rejouée à part (PR 5 b), une fois le plan de Tlaloc en passe 2 reçu.
 
 ## Contenu
 
