@@ -18,5 +18,8 @@ Par jour et par parcelle, la somme des arrosages un par un redonne `mm` et `mm_s
 | 2009 | 2 246 (v723 : 2 628) | 226 | 0 mm |
 | 2013 | 1 858 (v723 : 2 163) | 217 | 0 mm |
 | 2019 | 2 302 (v723 : 2 681) | 241 | 1,8 mm (pj4, le 23 juin) |
+| 2025 (année en plus, passe 1) | 2 282 | 238 | 0,9 mm (pj1, le 15 août) |
 
 **v764 (7 décembre 2026)** : Tlaloc garde la réserve du sol d'un jour sur l'autre. Avant, son bilan des 14 jours repartait chaque jour d'une réserve facile à moitié pleine ; sous serre, ce départ ne s'effaçait jamais, et un complément de trop revenait tous les 15 jours (l'eau perdue d'été notée « conduite du plan », PR n° 18). Plans des 3 années rejoués avec v764 ; rapports refaits.
+
+**2025 (8 décembre 2026)** : année en plus, hors classement (contrat du banc § 3 et § 6). Export de la démo et plan de Tlaloc v764 en **passe 1** (prévisions parfaites), avec la météo `banc/meteo/2025/open-meteo-2025.json`, comme les 3 autres années. Le plan en passe 2 (Tlaloc qui lit `previsions-2025.csv`) viendra dans une autre PR.
