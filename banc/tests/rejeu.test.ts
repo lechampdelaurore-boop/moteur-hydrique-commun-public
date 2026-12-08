@@ -219,6 +219,14 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.match(rapportAnnee(r2), /Hors des comparaisons de la ferme .* : pa2\./);
   assert.match(rapportAnnee(r2), /\| pa2 \(hors comparaison\) \| 100 \|/);
   const md = rapportAnnee(r);
+  // L'eau perdue de Tlaloc sous serre et son plus gros apport d'un jour : tirés du rapport, plus écrits en dur (relecture de Nicolas, PR n° 27).
+  // 3 mm chaque jour : le premier jour le plus gros est gardé ; pa2 n'est pas une serre.
+  assert.deepEqual(r.apport_max_jour_serre_tlaloc, { parcelle: 'pa1', date: '2019-01-01', mm: 3 });
+  const perduePa1 = pa1.tlaloc.juge_otf.eau_perdue_mm.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+  assert.ok(md.includes(`Eau perdue de Tlaloc sous serre sur l'année (juge OTF) : pa1 ${perduePa1} mm. Son plus gros apport d'un jour sous serre, bassinages compris : 3 mm (pa1, le 2019-01-01). Le juge compte l'eau que le plan apporte : ce n'est pas un écart de calcul.`));
+  assert.doesNotMatch(md, /17-18 mm/);
+  // Sans serre comparée, la phrase le dit.
+  assert.match(rapportAnnee({ ...r, parcelles: r.parcelles.filter((p) => !p.serre), apport_max_jour_serre_tlaloc: null }), /Aucune serre comparée : pas d'eau perdue de Tlaloc sous serre à rapporter\./);
   assert.match(md, /^# Banc d'essai, passe 1 : 2019/);
   assert.match(md, /\*\*Passe 2 \(prévisions archivées\) : omise\*\* : essai \(contrat, § 6\)/);
   assert.deepEqual(r.passe_2, OMISE);

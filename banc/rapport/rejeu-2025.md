@@ -73,7 +73,7 @@ Côté OTF, l'objectif du lundi est l'ETM de la semaine plus le rattrapage du ma
 
 Sous abri, le juge démarre le 1er janvier à Dr = ½ × RAW de chaque juge (comme Tlaloc, qui part d'une serre au seuil d'arrosage) ; en plein champ, il démarre le 15 octobre d'avant.
 
-Eau perdue de Tlaloc sous serre l'été : ses plans apportent jusqu'à 17-18 mm certains jours (un fond, puis deux compléments) alors que le manque de la veille n'est que de 1 à 8 mm : c'est une conduite du plan, pas un écart de calcul.
+Eau perdue de Tlaloc sous serre sur l'année (juge OTF) : pa1 0 mm, pa2 0,13 mm, pa3 3,67 mm, pa4 18,61 mm, pa5 32,13 mm, pa61 11,47 mm. Son plus gros apport d'un jour sous serre, bassinages compris : 18,08 mm (pa1, le 2025-10-06). Le juge compte l'eau que le plan apporte : ce n'est pas un écart de calcul.
 
 Jours sans culture et jours à état inconnu : hors des comptes de jours, publiés dans le JSON. Stabilité : 0 côté OTF en passe 1 par construction (§ 7 ter) ; côté Tlaloc, elle demande l'historique de ses plans (passe 2).
 

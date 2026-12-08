@@ -1483,5 +1483,10 @@
   "eau_non_placee_ferme_mm": {
     "otf": 14.11,
     "tlaloc": 0.07
+  },
+  "apport_max_jour_serre_tlaloc": {
+    "parcelle": "pa1",
+    "date": "2025-10-06",
+    "mm": 18.08
   }
 }
