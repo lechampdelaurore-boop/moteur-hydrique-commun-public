@@ -14,7 +14,7 @@ import { juger, pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
 import type { LignePlan, PassagePlan } from '../src/plan-tlaloc.ts';
-import { arrosagesTlaloc, etatPasse2, instantParis, rapportAnnee, rattrapageDuLundi, rejouerAnnee } from '../src/rejeu.ts';
+import { arrosagesTlaloc, estAnneeEnPlus, etatPasse2, instantParis, rapportAnnee, rattrapageDuLundi, rejouerAnnee, verifierPasse2 } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
@@ -33,6 +33,20 @@ test('passe 2 : possible si l\'archive couvre l\'année, sinon omise avec sa rai
   // Les 3 années retenues : aucune n'est couverte (sondage rangé du 24/11).
   const range = JSON.parse(lire('donnees/couverture-previsions.json'));
   for (const annee of [2009, 2013, 2019]) assert.equal(etatPasse2(annee, range).possible, false);
+});
+
+test('passe 2 : une année retenue couverte arrête le rejeu ; l\'année en plus (2025) est rejouée en passe 1, sa passe 2 à part (§ 6, v0.10)', () => {
+  assert.equal(estAnneeEnPlus(2025), true);
+  for (const annee of [2009, 2013, 2019, 2024]) assert.equal(estAnneeEnPlus(annee), false);
+  const couverte = { possible: true, raison: 'couverte' };
+  assert.doesNotThrow(() => verifierPasse2(2025, couverte));
+  assert.doesNotThrow(() => verifierPasse2(2019, OMISE));
+  assert.doesNotThrow(() => verifierPasse2(2025, OMISE));
+  assert.throws(() => verifierPasse2(2019, couverte), /^Error: 2019 : passe 2 possible \(couverte\), mais elle n'est pas codée : à décider avant de rejouer$/);
+  // Le sondage rangé du 24/11 : 2025 est couverte, son rejeu de la passe 1 passe.
+  const range = JSON.parse(lire('donnees/couverture-previsions.json'));
+  assert.equal(etatPasse2(2025, range).possible, true);
+  assert.doesNotThrow(() => verifierPasse2(2025, etatPasse2(2025, range)));
 });
 
 test('heure de Paris en instant', () => {
@@ -210,6 +224,11 @@ test('une année rejouée de bout en bout : deux côtés, deux juges, la ferme e
   assert.deepEqual(r.passe_2, OMISE);
   // La passe 2 n'est pas codée : une année couverte arrête le rejeu au lieu d'être dite omise.
   assert.throws(() => rejouerAnnee({ ...entree, passe2: { possible: true, raison: 'couverte' } }), /passe 2 possible \(couverte\), mais elle n'est pas codée/);
+  // L'année en plus : son rapport de passe 1 dit que la passe 2 sera rejouée à part.
+  const enPlus = rapportAnnee({ ...r, annee: 2025, passe_2: { possible: true, raison: 'couverte' } });
+  assert.match(enPlus, /^# Banc d'essai, passe 1 : 2025/);
+  assert.match(enPlus, /\*\*Année en plus, hors classement ; passe 2 \(prévisions archivées\) : rejouée à part\*\* : couverte\. Elle aura son propre rapport, quand le plan de Tlaloc en passe 2 sera reçu \(contrat, § 6\)\. Ce rapport est celui de la passe 1/);
+  assert.doesNotMatch(enPlus, /omise/);
   assert.match(md, /## Ferme, juge OTF/);
   assert.match(md, /## Ferme, juge Tlaloc/);
   assert.match(md, /\| pa2 \| 100 \| non \|/);

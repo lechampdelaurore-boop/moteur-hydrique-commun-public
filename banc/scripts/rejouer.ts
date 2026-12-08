@@ -1,8 +1,8 @@
 /**
- * Étape 4 du banc (sans réseau), passe 1 : rejoue les 3 années retenues dans
- * les deux manières de décider (contrat, § 2, § 7 bis, § 7 ter) et écrit le
- * rapport de chacune. Lit :
- *   banc/rapport/classement-annees.json            les 3 années
+ * Étape 4 du banc (sans réseau), passe 1 : rejoue les 3 années retenues et
+ * l'année en plus (2025, hors classement, § 6) dans les deux manières de
+ * décider (contrat, § 2, § 7 bis, § 7 ter) et écrit le rapport de chacune. Lit :
+ *   banc/rapport/classement-annees.json            les 3 années (ANNEES_EN_PLUS : 2025 en plus)
  *   banc/meteo/<année>/                             la météo rangée (journalière et horaire)
  *   banc/demo/<année>/export-demo-<année>.json      l'export de la démo de Tlaloc (Nicolas)
  *   banc/demo/<année>/plan-tlaloc-<année>.csv       le plan rejoué par Tlaloc (Nicolas)
@@ -26,6 +26,7 @@ import { pluieHoraire } from '../src/juge.ts';
 import { lireTableKc } from '../src/kc.ts';
 import { lireCsv } from '../src/meteo.ts';
 import { lireArrosagesTlaloc, lirePlanTlaloc, lireSansCreneau } from '../src/plan-tlaloc.ts';
+import { ANNEES_EN_PLUS } from '../src/previsions.ts';
 import { etatPasse2, rapportAnnee, rejouerAnnee, type CouverturePrevisions } from '../src/rejeu.ts';
 import { lireTableSol } from '../src/sol.ts';
 
@@ -38,7 +39,7 @@ if (!existsSync(path.join(racine, 'lib/domain/planning/engine.ts'))) throw new E
 const module = await chargerModuleOtf(racine);
 
 const classement = JSON.parse(lire('rapport/classement-annees.json')) as { choix: Record<string, { annee: number }> };
-const annees = values.annee?.map(Number) ?? Object.values(classement.choix).map((c) => c.annee);
+const annees = values.annee?.map(Number) ?? [...Object.values(classement.choix).map((c) => c.annee), ...ANNEES_EN_PLUS];
 const tableKc = lireTableKc(JSON.parse(lire('donnees/kc-stades-tlaloc.json')));
 const tableSol = lireTableSol(JSON.parse(lire('donnees/sol-tlaloc.json')));
 const materiels = new Map(Object.entries(JSON.parse(lire('demo/materiel-otf.json')) as Record<string, MaterielOtf>));

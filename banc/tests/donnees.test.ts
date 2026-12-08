@@ -123,8 +123,8 @@ test('arrosages un par un de Tlaloc : lus, vérifiés contre le plan, les incoh�
   assert.throws(() => verifierPassages([...deux, { ...deux[0], parcelle: 'pa9' }], plan), /hors du plan : 2019-01-01 pa9/);
 });
 
-test('arrosages des 3 années : ils redonnent le plan, et la part au sol des bassinages est la règle du jeu Tlaloc (MC-34)', () => {
-  for (const annee of [2009, 2013, 2019]) {
+test('arrosages des 3 années et de 2025 : ils redonnent le plan, et la part au sol des bassinages est la règle du jeu Tlaloc (MC-34)', () => {
+  for (const annee of [2009, 2013, 2019, 2025]) {
     const lire = (f: string) => readFileSync(new URL(`../demo/${annee}/${f}`, import.meta.url), 'utf8');
     const passages = lireArrosagesTlaloc(lire(`plan-tlaloc-${annee}-arrosages.csv`));
     verifierPassages(passages, lirePlanTlaloc(lire(`plan-tlaloc-${annee}.csv`)));
